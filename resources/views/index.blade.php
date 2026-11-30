@@ -30,6 +30,7 @@ body.zh-body main{background:#23252b}
 .zh .zh-btn{display:inline-block;padding:14px 26px;background:#f39c37;color:#1b1d22;font-weight:800;font-size:16px;border-radius:6px;border:2px solid #f39c37}
 .zh .zh-btn:hover{background:#ffc27a;border-color:#ffc27a;color:#1b1d22}
 .zh .zh-btn-o{background:transparent;color:#f39c37}.zh .zh-btn-o:hover{background:rgba(243,156,55,.12);color:#ffc27a}
+.zh-tmibar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 28px;padding:10px 64px;background:#1b1d22;border-bottom:1px solid #383c45;font-size:15px;color:#dfe3ea}.zh-tmibar[hidden]{display:none}.zh-tmibar b{color:#f39c37;font-size:18px;letter-spacing:.04em}.zh-tmibar .zh-tmi-main{font-weight:800;color:#f2f3f5}
 .zh-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;margin:0 64px 40px;padding:14px 22px;background:rgba(27,29,34,.92);border:1px solid #383c45;border-radius:8px;font-size:15px}
 .zh-live{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.08em;color:#7fe0a2}
 .zh-live i{width:9px;height:9px;border-radius:50%;background:#7fe0a2;display:inline-block}
@@ -101,13 +102,14 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
  .zh-cta{flex-direction:column;gap:10px}.zh .zh-btn{text-align:center;padding:13px}
  .zh-strip{margin:0 16px 24px;padding:12px 14px;font-size:14px;gap:8px 18px}.zh-strip .zh-map{margin-left:0;width:100%}
  .zh-row,.zh-row.r2{padding:12px 16px 0;gap:16px}.zh-card,.zh-news{padding:22px;flex-basis:100%}.zh-news{min-height:260px}.zh-news h2{font-size:24px}
- .zh-stats{padding:24px 16px 0}.zh-tracks{padding:24px 16px 0}.zh-stats-h h2{font-size:24px}.zh-stat-grid{gap:16px}
+ .zh-tmibar{padding:10px 16px;font-size:14px}.zh-stats{padding:24px 16px 0}.zh-tracks{padding:24px 16px 0}.zh-stats-h h2{font-size:24px}.zh-stat-grid{gap:16px}
  .zh-mission{padding:28px 16px 36px}.zh-mission h2{font-size:26px}.zh-mission p{font-size:16px}
 }
 </style>
 @endpush
 @section('content')
 <div class="zh">
+    <div class="zh-tmibar" id="zh-tmibar" hidden><span class="zh-tmi-main">NAT TMI <b id="zh-tmibar-val"></b></span><span id="zh-tmibar-detail"></span></div>
     <section class="zh-hero">
         <div class="zh-hero-text">
             <h1>Your gateway across the North Atlantic.</h1>
@@ -402,7 +404,7 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
         function tmiOf(t) { var d = new Date(t * 1000); return String(Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 86400000)).padStart(3, '0'); }
         function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
         fetch('https://nattrak.vatsim.net/api/tracks').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
-            var now = Date.now() / 1000, grid = document.getElementById('zh-tracks-grid'), shown = 0, tmiAt = 0;
+            var now = Date.now() / 1000, grid = document.getElementById('zh-tracks-grid'), shown = 0, tmiAt = 0, tmiBits = [];
             ['west', 'east'].forEach(function (dir) {
                 var mine = data.filter(function (t) { return t.active !== false && !t.concorde && t.direction === dir && t.valid_from && t.valid_to; }).map(function (t) {
                     return { id: t.identifier, route: String(t.last_routeing || '').trim().split(/\s+/), levels: t.flight_levels || [], from: Date.parse(t.valid_from) / 1000, to: Date.parse(t.valid_to) / 1000 };
@@ -414,7 +416,7 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
                 var pick = cur || list[0], later = list.filter(function (w) { return w[0] > pick[0]; })[0];
                 var card = el('div', 'zh-trk' + (cur ? '' : ' next'));
                 var h = el('div', 'zh-trk-h'); h.appendChild(el('h3', '', dir === 'west' ? 'Westbound' : 'Eastbound')); h.appendChild(el('span', 'zh-trk-badge', cur ? 'In use now' : 'Upcoming')); card.appendChild(h);
-                card.appendChild(el('div', 'zh-trk-when', win(pick[0], pick[1]) + (cur ? '' : ', ' + day(pick[0])) + ' \u00b7 TMI ' + tmiOf(pick[0]))); tmiAt = Math.max(tmiAt, pick[0]);
+                card.appendChild(el('div', 'zh-trk-when', win(pick[0], pick[1]) + (cur ? '' : ', ' + day(pick[0])) + ' \u00b7 TMI ' + tmiOf(pick[0]))); tmiAt = Math.max(tmiAt, pick[0]); tmiBits.push((dir === 'west' ? 'Westbound' : 'Eastbound') + ' ' + win(pick[0], pick[1]) + (cur ? '' : ' ' + day(pick[0])) + ': TMI ' + tmiOf(pick[0]));
                 mine.filter(function (t) { return t.from === pick[0] && t.to === pick[1]; }).sort(function (a, b) { return a.id < b.id ? -1 : 1; }).forEach(function (t) {
                     var row = el('div', 'zh-trk-row'); row.title = t.route.join(' ');
                     row.appendChild(el('span', 'zh-trk-id', t.id));
@@ -426,7 +428,7 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
                 grid.appendChild(card); shown++;
             });
             if (shown) document.getElementById('zh-tracks').hidden = false;
-            if (tmiAt) { document.getElementById('zh-tmi-val').textContent = tmiOf(tmiAt); document.getElementById('zh-tmi').hidden = false; }   // the latest system published
+            if (tmiAt) { document.getElementById('zh-tmi-val').textContent = tmiOf(tmiAt); document.getElementById('zh-tmi').hidden = false; document.getElementById('zh-tmibar-val').textContent = tmiOf(tmiAt); document.getElementById('zh-tmibar-detail').textContent = tmiBits.join('  \u00b7  '); document.getElementById('zh-tmibar').hidden = false; }   // the latest system published
         }).catch(function () { /* the card just stays hidden */ });
     })();
     function refreshCounts() {
