@@ -126,6 +126,7 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
         @endif
         <div class="zh-strip">
             <span class="zh-live"><i></i>LIVE</span>
+            <span class="zh-grp" id="zh-tmi" hidden title="Track Message Identifier: the day of the year (Zulu) on which the current or next NAT track system takes effect"><i class="fas fa-route zh-ic"></i><span class="zh-mut">NAT TMI</span> <b id="zh-tmi-val"></b></span>
             <span class="zh-grp" title="Aircraft currently inside each oceanic area"><i class="fas fa-plane zh-ic"></i><span class="zh-mut">Aircraft</span></span>
             <span><b class="js-czqo">{{ $ctpAircraft->czqo }}</b> <span class="zh-mut">Gander</span></span>
             <span><b class="js-eggx">{{ $ctpAircraft->eggx }}</b> <span class="zh-mut">Shanwick</span></span>
@@ -397,9 +398,11 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
         function hhmm(t) { var d = new Date(t * 1000); return String(d.getUTCHours()).padStart(2, '0') + String(d.getUTCMinutes()).padStart(2, '0') + 'z'; }
         function day(t) { return new Date(t * 1000).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); }
         function win(a, b) { return hhmm(a) + '-' + hhmm(b); }
+        // TMI = the day of the year (Zulu) on which the track system takes effect
+        function tmiOf(t) { var d = new Date(t * 1000); return String(Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 86400000)).padStart(3, '0'); }
         function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
         fetch('https://nattrak.vatsim.net/api/tracks').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
-            var now = Date.now() / 1000, grid = document.getElementById('zh-tracks-grid'), shown = 0;
+            var now = Date.now() / 1000, grid = document.getElementById('zh-tracks-grid'), shown = 0, tmiAt = 0;
             ['west', 'east'].forEach(function (dir) {
                 var mine = data.filter(function (t) { return t.active !== false && !t.concorde && t.direction === dir && t.valid_from && t.valid_to; }).map(function (t) {
                     return { id: t.identifier, route: String(t.last_routeing || '').trim().split(/\s+/), levels: t.flight_levels || [], from: Date.parse(t.valid_from) / 1000, to: Date.parse(t.valid_to) / 1000 };
@@ -411,7 +414,7 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
                 var pick = cur || list[0], later = list.filter(function (w) { return w[0] > pick[0]; })[0];
                 var card = el('div', 'zh-trk' + (cur ? '' : ' next'));
                 var h = el('div', 'zh-trk-h'); h.appendChild(el('h3', '', dir === 'west' ? 'Westbound' : 'Eastbound')); h.appendChild(el('span', 'zh-trk-badge', cur ? 'In use now' : 'Upcoming')); card.appendChild(h);
-                card.appendChild(el('div', 'zh-trk-when', win(pick[0], pick[1]) + (cur ? '' : ', ' + day(pick[0]))));
+                card.appendChild(el('div', 'zh-trk-when', win(pick[0], pick[1]) + (cur ? '' : ', ' + day(pick[0])) + ' \u00b7 TMI ' + tmiOf(pick[0]))); tmiAt = Math.max(tmiAt, pick[0]);
                 mine.filter(function (t) { return t.from === pick[0] && t.to === pick[1]; }).sort(function (a, b) { return a.id < b.id ? -1 : 1; }).forEach(function (t) {
                     var row = el('div', 'zh-trk-row'); row.title = t.route.join(' ');
                     row.appendChild(el('span', 'zh-trk-id', t.id));
@@ -423,6 +426,7 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
                 grid.appendChild(card); shown++;
             });
             if (shown) document.getElementById('zh-tracks').hidden = false;
+            if (tmiAt) { document.getElementById('zh-tmi-val').textContent = tmiOf(tmiAt); document.getElementById('zh-tmi').hidden = false; }   // the latest system published
         }).catch(function () { /* the card just stays hidden */ });
     })();
     function refreshCounts() {
