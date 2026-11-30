@@ -71,6 +71,16 @@ class ExamAdminController extends Controller
         return back()->with('success', $question->active ? 'Question enabled.' : 'Question disabled.');
     }
 
+    public function toggleRequired(ExamQuestion $question)
+    {
+        if ($question->exam_id !== $this->exam()->id) {
+            abort(404);
+        }
+        $question->update(['required' => ! $question->required]);
+
+        return back()->with('success', $question->required ? 'Question is now mandatory: it is in every paper.' : 'Question is no longer mandatory.');
+    }
+
     public function deleteQuestion(ExamQuestion $question)
     {
         if ($question->exam_id !== $this->exam()->id) {

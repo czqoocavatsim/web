@@ -297,6 +297,7 @@ Route::group(['middleware' => 'auth'], function () {
                         Route::post('/exam/questions', [\App\Http\Controllers\Training\ExamAdminController::class, 'storeQuestion'])->name('exam.questions.store');
                         Route::post('/exam/questions/import', [\App\Http\Controllers\Training\ExamAdminController::class, 'import'])->name('exam.questions.import');
                         Route::post('/exam/questions/{question}/toggle', [\App\Http\Controllers\Training\ExamAdminController::class, 'toggleQuestion'])->name('exam.questions.toggle');
+                        Route::post('/exam/questions/{question}/required', [\App\Http\Controllers\Training\ExamAdminController::class, 'toggleRequired'])->name('exam.questions.required');
                         Route::post('/exam/questions/{question}/delete', [\App\Http\Controllers\Training\ExamAdminController::class, 'deleteQuestion'])->name('exam.questions.delete');
                     });
 
