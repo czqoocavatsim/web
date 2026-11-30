@@ -438,113 +438,124 @@ When Gander Domestic is offline, Moncton Center covers its airspace from top to 
 00:08:39.651 --> 00:08:40.885
 Now the Shanwick side.
 
-00:08:40.885 --> 00:08:45.036
-Reykjavik and Santa Maria also border Shanwick, run by the same divisions.
+00:08:40.935 --> 00:08:43.684
+Reykjavik and Santa Maria also border Shanwick.
 
-00:08:45.036 --> 00:08:50.085
-You hand off to Santa Maria's non-radar sector here too, with our normal ADS-C separation.
+00:08:43.684 --> 00:08:48.189
+Reykjavik is run by VATSIM Scandinavia, and Santa Maria by the Portugal vACC.
 
-00:08:50.085 --> 00:08:52.516
+00:08:48.189 --> 00:08:51.464
+You hand off to Santa Maria's non-radar sector here too.
+
+00:08:51.464 --> 00:08:53.512
+Our normal separation applies here.
+
+00:08:53.512 --> 00:08:59.303
+Once they are handed over to Santa Maria, they apply further separation, as it is a non-radar area.
+
+00:08:59.353 --> 00:09:01.784
 Reykjavik also controls the RATSU triangle,
 
-00:08:52.516 --> 00:08:57.209
+00:09:01.784 --> 00:09:06.477
 which Scottish delegates to it at the junction of Reykjavik, Scottish and Shanwick.
 
-00:08:58.509 --> 00:09:03.201
+00:09:07.777 --> 00:09:12.469
 On the eastern edge, first is Scottish Control, a radar service run by VATSIM UK.
 
-00:09:03.201 --> 00:09:07.371
+00:09:12.469 --> 00:09:16.639
 It borders Shanwick at ten degrees west, between Reykjavik and the NOTA.
 
-00:09:07.371 --> 00:09:11.629
+00:09:16.639 --> 00:09:20.897
 The minimum is seven nautical miles laterally for aircraft on ATS routes,
 
-00:09:11.629 --> 00:09:15.712
+00:09:20.897 --> 00:09:24.980
 and fifteen miles longitudinally, dropping to five with speed control.
 
-00:09:15.712 --> 00:09:20.462
+00:09:24.980 --> 00:09:29.730
 Shanwick coordinates east and westbound traffic at GOMUP, on the edge of the NOTA.
 
-00:09:20.462 --> 00:09:25.212
+00:09:29.730 --> 00:09:34.480
 If westbound traffic is going to Shannon rather than Shanwick, tell Scottish West.
 
-00:09:26.512 --> 00:09:30.520
+00:09:35.780 --> 00:09:39.788
 Next is Shannon Control, also radar, run by VATéir, the Irish division.
 
-00:09:30.520 --> 00:09:34.678
+00:09:39.788 --> 00:09:43.946
 It borders Shanwick from GOMUP counter-clockwise around its FIR to TULTA,
 
-00:09:34.678 --> 00:09:36.842
+00:09:43.946 --> 00:09:46.110
 and it controls the NOTA and the SOTA.
 
-00:09:36.842 --> 00:09:38.310
+00:09:46.110 --> 00:09:47.578
 The minimum is five miles.
 
-00:09:38.310 --> 00:09:40.511
+00:09:47.578 --> 00:09:49.779
 There's one special transfer condition.
 
-00:09:40.511 --> 00:09:43.183
+00:09:49.779 --> 00:09:52.451
 For eastbound aircraft between SUNOT and BEDRA,
 
-00:09:43.183 --> 00:09:48.357
+00:09:52.451 --> 00:09:57.625
 control transfers at the sector boundary, and communications transfer one degree before it.
 
-00:09:49.657 --> 00:09:53.178
+00:09:58.925 --> 00:10:02.446
 Last are Brest and Madrid, both radar with a five-mile minimum.
 
-00:09:53.178 --> 00:09:57.426
+00:10:02.446 --> 00:10:06.694
 Brest is run by the French vACC, and Madrid by VATSPA, the Spanish division.
 
-00:09:57.426 --> 00:09:59.006
+00:10:06.694 --> 00:10:08.274
 Brest Control runs the BOTA,
 
-00:09:59.006 --> 00:10:03.014
+00:10:08.274 --> 00:10:12.282
 and its main sector covers everything below flight level two-five-five.
 
-00:10:03.014 --> 00:10:06.961
+00:10:12.282 --> 00:10:16.229
 Madrid, callsign Madrid Radar, takes every handoff on its West sector,
 
-00:10:06.961 --> 00:10:09.497
+00:10:16.229 --> 00:10:18.765
 which is split at flight level two-four-five.
 
-00:10:10.797 --> 00:10:13.839
+00:10:20.065 --> 00:10:23.107
 Most traffic is deemed coordinated, which means you don't call.
 
-00:10:13.839 --> 00:10:22.326
+00:10:23.107 --> 00:10:31.594
 An aircraft entering your OCA is deemed coordinated if it's at its cleared level, will cross the entry point within three minutes of the last estimate or the time restriction,
 
-00:10:22.326 --> 00:10:24.508
+00:10:31.594 --> 00:10:33.776
 and the receiving controller hasn't objected.
 
-00:10:24.508 --> 00:10:27.715
+00:10:33.776 --> 00:10:36.983
 Leaving the OCA, the aircraft must be at its flight-planned level,
 
-00:10:27.715 --> 00:10:32.088
+00:10:36.983 --> 00:10:41.356
 with no level change in the last five minutes before the exit point and no known conflict.
 
-00:10:33.388 --> 00:10:35.178
+00:10:42.656 --> 00:10:44.446
 There are two ways to transfer a tag.
 
-00:10:35.178 --> 00:10:38.781
+00:10:44.446 --> 00:10:48.049
 With the silent method, you transfer communications together with the tag,
 
-00:10:38.781 --> 00:10:42.822
+00:10:48.049 --> 00:10:52.090
 and the receiving controller accepts the tag only once the aircraft has checked in.
 
-00:10:42.822 --> 00:10:46.596
+00:10:52.090 --> 00:10:55.864
 This is used between oceanic sectors, and between Shanwick and its neighbours.
 
-00:10:46.596 --> 00:10:50.007
+00:10:55.864 --> 00:10:59.275
 With the confirmed method, you start the tag transfer and wait for the
 
-00:10:50.007 --> 00:10:53.224
+00:10:59.275 --> 00:11:02.492
 receiving controller to accept before transferring communications.
 
-00:10:53.224 --> 00:10:55.788
+00:11:02.492 --> 00:11:05.056
 This is used between Gander and the domestic sectors.
 
-00:10:57.088 --> 00:10:58.191
+00:11:06.356 --> 00:11:07.459
 That's the airspace.
 
-00:10:58.191 --> 00:11:01.888
+00:11:07.459 --> 00:11:11.156
 In the next video, we'll look at routes, clearances and separation.
+
+
