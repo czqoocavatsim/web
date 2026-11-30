@@ -51,6 +51,7 @@ class DiscordAccountCheck implements ShouldQueue
         $in_discord = 0;
         $not_in_discord = 0;
         $user_updated = 0;
+        $discord_failed = 0;
         $discord_uids = [];
         $discord_member_contents = [];
         $in_discord_name = [];
@@ -552,21 +553,35 @@ class DiscordAccountCheck implements ShouldQueue
 
                         $user_updated++;
 
-                        // Update user with main roles - Will temp remove staff roles
-                        $discord->getClient()->patch('guilds/'.env('DISCORD_GUILD_ID').'/members/'.$user->discord_user_id, [
-                            'json' => [
-                                'nick' => $name,
-                                'roles' => $discord_roles,
-                            ]
-                        ]);
+                        // Update user with main roles - Will temp remove staff roles.
+                        // One member Discord refuses (a bot, someone above the bot's role, left the server, rate limit) must not stop
+                        // the whole run, so each member is handled on their own and the job moves on to the next.
+                        try {
+                            $discord->getClient()->patch('guilds/'.env('DISCORD_GUILD_ID').'/members/'.$user->discord_user_id, [
+                                'json' => [
+                                    'nick' => $name,
+                                    'roles' => $discord_roles,
+                                ]
+                            ]);
 
-                        foreach ($staffRoles as $role){
+                            foreach ($staffRoles as $role){
 
-                            // Slow down multi role add. Allow API to catch up
-                            sleep(2.75);
+                                // Slow down multi role add. Allow API to catch up
+                                sleep(2.75);
 
-                            // add role
-                            $discord->getClient()->put('guilds/'.env('DISCORD_GUILD_ID').'/members/'.$discord_uid.'/roles/'.$role);
+                                // add role
+                                $discord->getClient()->put('guilds/'.env('DISCORD_GUILD_ID').'/members/'.$discord_uid.'/roles/'.$role);
+                            }
+                        } catch (\Throwable $e) {
+                            $user_updated--;
+                            $discord_failed++;
+                            \Log::warning('Discord role sync failed for '.$user->id.' ('.$user->discord_user_id.'): '.$e->getMessage());
+                            if ((int) $e->getCode() === 429) {
+                                // Rate limited: stop here and carry on from this member next run
+                                Cache::put('discord_check_offset', max(($offset + $done - 1), 0) % max(count($all_users), 1), 3600);
+                                $finished = false;
+                                break;
+                            }
                         }
 
                         // $discord->sendMessageWithEmbed('1299248165551210506', 'USER: '.$name, $message);
@@ -628,8 +643,8 @@ class DiscordAccountCheck implements ShouldQueue
             }
         }
 
-        if($user_updated > 0){
-            $discord->sendMessage('482860026831175690', "DISCORD UPDATE: ".$user_updated." users updated.");
+        if($user_updated > 0 || $discord_failed > 0){
+            $discord->sendMessage('482860026831175690', "DISCORD UPDATE: ".$user_updated." users updated".($discord_failed > 0 ? ", ".$discord_failed." could not be updated (see the log)" : "").".");
         }
     }
 

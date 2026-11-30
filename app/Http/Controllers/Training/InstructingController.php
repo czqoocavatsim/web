@@ -515,31 +515,6 @@ class InstructingController extends Controller
         $user = User::whereId($rosterMember->user->id)->first();
         
 
-        //Give Discord role
-        if ($rosterMember->user->hasDiscord() && $rosterMember->user->member_of_czqo) {
-            //Get Discord client
-            $discord = new DiscordClient();
-
-            //Get role ID based off status
-            $roles = [
-                'certified' => 482819739996127259,
-                'student' => 482824058141016075,
-            ];
-
-            //Add role and remove role
-            if ($rosterMember->certification == 'certified') {
-                $discord->assignRole($rosterMember->user->discord_user_id, $roles['certified']);
-                $discord->removeRole($rosterMember->user->discord_user_id, $roles['student']);
-            } elseif ($rosterMember->certification == 'training') {
-                $discord->assignRole($rosterMember->user->discord_user_id, $roles['student']);
-                $discord->removeRole($rosterMember->user->discord_user_id, $roles['certified']);
-            }
-
-
-        } else {
-            Session::flash('info', 'Unable to add Discord permissions automatically. User is not in the discord.');
-        }
-
         //Notify
         if ($rosterMember->isDirty('certification') || $rosterMember->isDirty('active')) {
             if ($user) {
@@ -547,8 +522,24 @@ class InstructingController extends Controller
             }
         }
 
-        //Save
+        //Save first, so a Discord problem can never stop the certification being recorded
         $rosterMember->save();
+
+        //Give Discord roles now (the 15 minute Discord check would also do it)
+        if ($rosterMember->user->hasDiscord() && $rosterMember->user->member_of_czqo) {
+            try {
+                $discord = new DiscordClient();
+                $discordId = $rosterMember->user->discord_user_id;
+                $discord->assignRole($discordId, 482819739996127259);      // Certified
+                $discord->assignRole($discordId, 1297507926222573568);     // Gander Certified
+                $discord->removeRole($discordId, 482824058141016075);      // Training
+            } catch (\Throwable $e) {
+                \Log::warning('Discord roles for newly certified '.$cid.' failed: '.$e->getMessage());
+                Session::flash('info', 'Certified. The Discord roles could not be added right now; the automatic Discord check will add them within about 15 minutes.');
+            }
+        } else {
+            Session::flash('info', 'Unable to add Discord permissions automatically. User is not in the discord.');
+        }
 
         return back()->with('info', $student->user->FullName('FLC').' has been Certified as a Controller!');
     }
