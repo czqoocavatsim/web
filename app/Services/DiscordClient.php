@@ -473,7 +473,7 @@ Good luck, and welcome to Gander Oceanic!
                     $this->sendMessageWithEmbed($thread['id'], 'Oceanic Training Completed!',
 'Congratulations, you have now been certified on Gander & Shanwick Oceanic!
                 
-This training thread will now be closed due to the completion of your training. Your discord roles will automatically be updated within the next 24 hours.
+This training thread will now be closed due to the completion of your training. Your discord roles will automatically be updated within the next 15 minutes.
 
 If you have any questions, please reach out to your Instructor, or ask your question in <#836707337829089322>.
 
