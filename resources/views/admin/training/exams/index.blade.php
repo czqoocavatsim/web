@@ -45,7 +45,7 @@
             <input type="text" class="form-control" name="options[{{ $i }}]" placeholder="Option {{ $i + 1 }}" value="{{ old('options.'.$i) }}">
         </div>
         @endfor
-        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="required" value="1" id="req"><label class="form-check-label" for="req">Always include in every paper</label></div>
+        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="required" value="1" id="req"><label class="form-check-label" for="req">Mandatory: always include in every paper</label></div>
         <button class="btn btn-primary" type="submit">Add question</button>
     </form>
 </div>
@@ -58,10 +58,11 @@
     @foreach ($questions as $q)
         <tr class="{{ $q->active ? '' : 'text-muted' }}">
             <td>{{ $q->id }}</td>
-            <td>{{ $q->question }} @if ($q->required)<span class="badge badge-info">Required</span>@endif @if (! $q->isAskable())<span class="badge badge-danger">Not asked: needs one correct answer</span>@endif @if (! $q->active)<span class="badge badge-secondary">Disabled</span>@endif</td>
+            <td>{{ $q->question }} @if ($q->required)<span class="badge badge-info">Mandatory</span>@endif @if (! $q->isAskable())<span class="badge badge-danger">Not asked: needs one correct answer</span>@endif @if (! $q->active)<span class="badge badge-secondary">Disabled</span>@endif</td>
             <td>@foreach ($q->options as $o)<div>{!! $o->is_correct ? '<strong>&#10003;</strong>' : '&bull;' !!} {{ $o->option_text }}</div>@endforeach</td>
             <td style="white-space:nowrap;">
                 @if ($canEdit)
+                <form method="POST" action="{{ route('training.admin.exam.questions.required', $q) }}" class="d-inline">@csrf<button class="btn btn-sm {{ $q->required ? 'btn-info' : 'btn-outline-info' }}" title="A mandatory question is in every paper">{{ $q->required ? 'Mandatory: remove' : 'Make mandatory' }}</button></form>
                 <form method="POST" action="{{ route('training.admin.exam.questions.toggle', $q) }}" class="d-inline">@csrf<button class="btn btn-sm btn-outline-secondary">{{ $q->active ? 'Disable' : 'Enable' }}</button></form>
                 <form method="POST" action="{{ route('training.admin.exam.questions.delete', $q) }}" class="d-inline" onsubmit="return confirm('Delete this question?');">@csrf<button class="btn btn-sm btn-outline-danger">Delete</button></form>
                 @endif
