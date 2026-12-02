@@ -390,17 +390,21 @@ class InstructingController extends Controller
         //Find student
         $student = Student::where('user_id', $cid)->firstOrFail();
 
-        // Delete Roster Entry
-        $roster = RosterMember::where('cid', $cid)->firstOrFail();
-        $roster->delete();
+        // Delete Roster Entry (a student may have no roster entry at all, which must not block removal)
+        $roster = RosterMember::where('cid', $cid)->first();
+        if ($roster) {
+            $roster->delete();
+        }
 
-        //Make as not current
+        //Make as not current, and save straight away so a later problem can never leave them stuck as a student
         $student->current = false;
+        $student->save();
 
         //Remove role
         $student->user->removeRole('Student');
 
-        //Discord Updates
+        //Discord Updates (best effort: a Discord problem must not stop the removal)
+        try {
             //Get Discord client
             $discord = new DiscordClient();
 
@@ -414,6 +418,9 @@ class InstructingController extends Controller
 
             // Notify Senior Team that new training has been terminated.
             $discord->sendMessageWithEmbed(config('app.env') == 'local' ? intval(config('services.discord.web_logs')) : intval(config('services.discord.instructors')), 'Training Terminated', $student->user->fullName('FLC').' has had their training terminated by '.auth()->user()->fullName('FLC').". \n\nReason:\n`".$request->reason.'`', 'error');
+        } catch (\Throwable $e) {
+            \Log::warning('Discord update failed while removing student '.$cid.': '.$e->getMessage());
+        }
 
         //Remove labels and instructor links and availability
         foreach ($student->labels as $label) {

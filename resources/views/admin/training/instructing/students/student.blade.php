@@ -61,7 +61,7 @@
                         <a data-target="#deleteStudentModal" data-toggle="modal" class="list-group-item list-group-item-action red-text"><i class="fas fa-dumpster-fire mr-3"></i>Terminate User as Student</a>
                     </div>
                 @endcan
-                @if($student->user->rosterProfile->certification == "training")
+                @if(optional($student->user->rosterProfile)->certification == "training")
                     <div class="list-group z-depth-1">
                         <a data-target="#certifyStudentModal" data-toggle="modal" class="list-group-item list-group-item-action green-text"><i class="fas fa-check mr-3"></i>Certify Controller</a>
                     </div>
