@@ -12,7 +12,9 @@ class VnaaatsHoursSectorTest extends TestCase
         $this->assertSame('Gander', VnaaatsHoursController::sectorOf('CZQO_FSS'));
         $this->assertSame('Gander', VnaaatsHoursController::sectorOf('czqx_ctr'));
         $this->assertSame('Shanwick', VnaaatsHoursController::sectorOf('EGGX_CTR'));
-        $this->assertSame('Shannon', VnaaatsHoursController::sectorOf('EISN_CTR'));
+        $this->assertSame('New York', VnaaatsHoursController::sectorOf('KZWY_FSS'));
+        $this->assertSame('New York', VnaaatsHoursController::sectorOf('NY_CTR'));
+        $this->assertSame('', VnaaatsHoursController::sectorOf('EISN_CTR'));
         $this->assertSame('', VnaaatsHoursController::sectorOf('NAT_FSS'));
         $this->assertSame('', VnaaatsHoursController::sectorOf(null));
     }

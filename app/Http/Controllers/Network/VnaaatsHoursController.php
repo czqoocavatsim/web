@@ -14,11 +14,11 @@ use Illuminate\Http\Request;
  */
 class VnaaatsHoursController extends Controller
 {
-    /** Sector from the position's callsign (CZQO_FSS, EGGX_CTR, EISN_CTR ...); '' when it is not one of the three. */
+    /** Sector from the position's callsign (CZQO_FSS, EGGX_CTR, KZWY_FSS ...); '' when it is not one of the three. */
     public static function sectorOf(?string $callsign): string
     {
         $c = strtoupper((string) $callsign);
-        foreach (['CZQO' => 'Gander', 'CZQX' => 'Gander', 'EGGX' => 'Shanwick', 'EISN' => 'Shannon', 'EIDW' => 'Shannon'] as $prefix => $name) {
+        foreach (['CZQO' => 'Gander', 'CZQX' => 'Gander', 'EGGX' => 'Shanwick', 'KZWY' => 'New York', 'NY_' => 'New York'] as $prefix => $name) {
             if (strpos($c, $prefix) === 0) {
                 return $name;
             }
@@ -38,7 +38,7 @@ class VnaaatsHoursController extends Controller
         }
 
         $from = Carbon::now('UTC')->startOfYear();
-        $minutes = ['Gander' => 0, 'Shanwick' => 0, 'Shannon' => 0, 'Other' => 0];
+        $minutes = ['Gander' => 0, 'Shanwick' => 0, 'New York' => 0, 'Other' => 0];
         $sessions = SessionLog::where('cid', (int) $cid)
             ->where('is_student', false)
             ->whereNotNull('session_end')
@@ -55,7 +55,7 @@ class VnaaatsHoursController extends Controller
             'cid' => (int) $cid,
             'since' => $from->format('Y-m-d'),
             'hours' => round(array_sum($minutes) / 60, 1),
-            'sectors' => ['Gander' => $hours['Gander'], 'Shanwick' => $hours['Shanwick'], 'Shannon' => $hours['Shannon']],
+            'sectors' => ['Gander' => $hours['Gander'], 'Shanwick' => $hours['Shanwick'], 'New York' => $hours['New York']],
         ]);
     }
 }
