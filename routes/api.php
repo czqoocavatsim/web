@@ -43,3 +43,6 @@ Route::get('roster/solocertifications', function (Request $request) {
 
 Route::get('update-homepage/general', [PrimaryViewsController::class, 'homeUpdate']);
 Route::get('update-homepage/controllers/{status}', [PrimaryViewsController::class, 'updateControllers']);
+
+// vNAAATS V2 asks for one controller's hours this year (needs the shared X-Issuer-Secret header)
+Route::get('vnaaats/hours/{cid}', [\App\Http\Controllers\Network\VnaaatsHoursController::class, 'show']);
