@@ -49,6 +49,7 @@ body.zh-body main{background:#23252b}
 .zh-news p{margin:0 0 18px;font-size:17px;line-height:1.5;color:#dfe3ea}
 .zh-more{font-weight:800}
 .zh-card h2{font-size:24px;font-weight:800}
+.zh-discord p{margin:8px 0 18px;font-size:17px;line-height:1.5;color:#dfe3ea}
 .zh-card .zh-sub{font-size:13px;color:#b4b9c4}
 .zh-tiles{display:flex;gap:10px;margin:18px 0}
 .zh-tile{flex:1;padding:12px;background:#383c45;border-radius:6px;text-align:center}
@@ -283,6 +284,15 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
             @if (!Auth::check() || Auth::user()->can('start-application'))
                 <a href="{{ route('training.applications.apply') }}" class="zh-btn" style="padding:12px 24px">Apply now</a>
             @endif
+        </div>
+    </section>
+
+    <section class="zh-row">
+        <div class="zh-card zh-discord">
+            <div class="zh-kicker">COMMUNITY</div>
+            <h2 class="t">Join the Gander Oceanic Discord</h2>
+            <p>Chat with our controllers and pilots, ask questions about flying or controlling the North Atlantic, and keep up with events and news. Students also speak with their instructors here.</p>
+            <a href="{{ config('training.discord_invite') }}" target="_blank" rel="noopener" class="zh-btn" style="padding:12px 24px">Join our Discord</a>
         </div>
     </section>
 
