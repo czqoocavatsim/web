@@ -431,7 +431,7 @@ $name. ' has just applied to join Gander Oceanic!
 
 Please review <#1214345937871179777> in order to get yourself up to speed with our training process. It is pretty easy, but there are a few steps you __**must**__ do in order to begin your training.
 
-Once you have done so, and you are ready to attempt the exam, please ping `@exam-request` to have the Oceanic Exam assigned. You will only have 48 Hours to complete this exam, so please make sure you are ready.
+You now have access to the training at https://ganderoceanic.ca/training/hub. Here you will find all the information and tutorial videos to assist you before you take your oceanic exam.
 
 After you pass the exam, please provide 7-days of availability for our Instructors.
 
