@@ -1,0 +1,467 @@
+WEBVTT
+
+00:00:02.200 --> 00:00:07.111
+Flying the NAT for the first time? This is a basic guide to oceanic flying on VATSIM,
+
+00:00:07.111 --> 00:00:07.747
+for pilots.
+
+00:00:08.247 --> 00:00:10.925
+You will learn what the NAT is, who controls it,
+
+00:00:10.925 --> 00:00:14.775
+how to request your oceanic clearance, and how to make first contact.
+
+00:00:16.375 --> 00:00:18.528
+The NAT, short for North Atlantic,
+
+00:00:18.528 --> 00:00:22.455
+is the busy oceanic airspace between Europe and North America.
+
+00:00:22.955 --> 00:00:28.444
+Out over the ocean there is no radar, so controllers keep aircraft apart procedurally,
+
+00:00:28.444 --> 00:00:30.933
+using flight levels, routes and timing.
+
+00:00:32.533 --> 00:00:35.884
+To keep that traffic flowing, a set of daily routes is published,
+
+00:00:35.884 --> 00:00:38.976
+called the Organised Track System. These are the NAT tracks.
+
+00:00:39.476 --> 00:00:42.987
+Westbound tracks cross 30 west between 1130 and 1900 Zulu,
+
+00:00:42.987 --> 00:00:46.196
+and are lettered from the north, starting with Alpha.
+
+00:00:46.696 --> 00:00:49.697
+Eastbound tracks cross between 0100 and 0800 Zulu,
+
+00:00:49.697 --> 00:00:52.819
+and are lettered from the south, starting with Zulu.
+
+00:00:53.319 --> 00:00:55.830
+Each day's track message has a T M I number. You
+
+00:00:55.830 --> 00:00:58.289
+will need it when you read back your clearance.
+
+00:00:59.889 --> 00:01:03.526
+What if no NAT track suits you? Then you fly a random route,
+
+00:01:03.526 --> 00:01:09.831
+often called a rando. This is common for north-south flights, or when you cross outside the track times.
+
+00:01:10.331 --> 00:01:18.648
+Many planners, such as SimBrief, build a suitable random route for you. If you plot one by hand, east to west,
+
+00:01:18.648 --> 00:01:30.896
+choose a whole or half degree of latitude at every 10 degrees of longitude, for example 54/20, 55/30, 55/40. Between 70 and 80 north, space them every 20 degrees.
+
+00:01:31.396 --> 00:01:35.492
+For a route going north or south, use whole degrees of longitude,
+
+00:01:35.492 --> 00:01:38.265
+at parallels of latitude five degrees apart.
+
+00:01:38.765 --> 00:01:43.412
+Check the high-level winds, and avoid crossing active NAT tracks if you can,
+
+00:01:43.412 --> 00:01:46.531
+because crossing them can bring extra restrictions.
+
+00:01:47.031 --> 00:01:53.454
+On levels, the old flight level allocation scheme has been removed. Plan any level that suits the traffic,
+
+00:01:53.454 --> 00:01:58.060
+and ask for the level you want, along with the highest level you can accept.
+
+00:01:59.660 --> 00:02:02.028
+Two oceanic areas cover the crossing.
+
+00:02:02.528 --> 00:02:06.160
+Gander Oceanic, run by VATSIM Canada, covers the western half,
+
+00:02:06.160 --> 00:02:09.909
+and Shanwick Oceanic, run by VATSIM UK, covers the eastern half.
+
+00:02:10.409 --> 00:02:13.204
+The boundary between them is at 30 degrees west.
+
+00:02:13.704 --> 00:02:16.256
+Around them you will meet New York, Santa Maria,
+
+00:02:16.256 --> 00:02:20.083
+Reykjavik and Bodø. Those are separate areas with their own controllers.
+
+00:02:21.683 --> 00:02:29.744
+Sometimes one controller looks after both areas at once. That position is called NAT_FSS,
+
+00:02:29.744 --> 00:02:31.645
+and it is on 131.900.
+
+00:02:32.145 --> 00:02:37.490
+So who do you call? It depends on where your aircraft is. If you are east of 30 west,
+
+00:02:37.490 --> 00:02:41.703
+call Shanwick Radio. If you are west of 30 west, call Gander Radio.
+
+00:02:42.203 --> 00:02:46.171
+The controller on NAT_FSS answers to whichever name you use.
+
+00:02:46.671 --> 00:02:50.567
+When the areas are staffed separately,
+
+00:02:50.567 --> 00:02:56.719
+Gander Radio is on 131.700 and Shanwick Radio is on 131.800.
+
+00:02:58.319 --> 00:02:59.240
+Before you enter,
+
+00:02:59.240 --> 00:03:03.844
+you need an oceanic clearance. You ask for it with a request for clearance, or R C L.
+
+00:03:04.344 --> 00:03:08.867
+Send it at least 30 minutes before your oceanic entry point. Earlier is better.
+
+00:03:09.367 --> 00:03:14.679
+If you are already inside 30 minutes, request it by voice instead. We will cover that shortly.
+
+00:03:15.179 --> 00:03:19.336
+Never enter oceanic airspace without a clearance. If you do not have one,
+
+00:03:19.336 --> 00:03:21.558
+ask domestic control to keep you clear.
+
+00:03:23.158 --> 00:03:29.558
+The usual way is natTrak, the VATSIM oceanic clearance website, at nattrak.vatsim.net.
+
+00:03:30.058 --> 00:03:35.211
+Sign in with your VATSIM account, then fill in the form. It asks for your callsign,
+
+00:03:35.211 --> 00:03:40.426
+destination, level, Mach number, track or route, your entry point and your estimate.
+
+00:03:40.926 --> 00:03:48.441
+Submit it, and keep the page open, because the controller may amend your clearance. If you are less than 15 minutes from entry,
+
+00:03:48.441 --> 00:03:50.867
+natTrak will not accept it, so use voice.
+
+00:03:52.467 --> 00:03:57.212
+A word on the oceanic entry section of the form. Choose the first oceanic sector,
+
+00:03:57.212 --> 00:04:03.070
+then enter your entry fix. That is the first fix or waypoint in oceanic airspace, for example NEBIN.
+
+00:04:03.570 --> 00:04:07.449
+Then enter your estimate for that fix. You can find it in your FMC,
+
+00:04:07.449 --> 00:04:10.055
+providing your simulator is set to real time.
+
+00:04:11.655 --> 00:04:18.464
+Requesting a random route works the same way, at least 30 minutes before your entry point. But instead of a track letter,
+
+00:04:18.464 --> 00:04:23.303
+you give your whole route, including all the coordinates and the entry and exit fixes.
+
+00:04:23.803 --> 00:04:29.136
+On natTrak, select None on the track list, and paste your route into the random routing box.
+
+00:04:29.636 --> 00:04:34.927
+When you are cleared, read back the full route. Cleared as filed is not an available phrase.
+
+00:04:35.427 --> 00:04:40.861
+Your route must actually pass through oceanic airspace, with an oceanic entry fix,
+
+00:04:40.861 --> 00:04:49.742
+which is the first fix in the ocean. A route made only of domestic airways is not an oceanic route, so use a planner such as SimBrief.
+
+00:04:50.242 --> 00:04:52.082
+Reading it back carefully matters,
+
+00:04:52.082 --> 00:04:55.383
+because the controller works from exactly what you read back.
+
+00:04:56.983 --> 00:05:00.032
+You can also send your RCL from the aircraft,
+
+00:05:00.032 --> 00:05:03.895
+using the clearance request page in CPDLC, or as a telex.
+
+00:05:04.395 --> 00:05:09.363
+You do not need to log on to a station to do this. You just send the message to the station,
+
+00:05:09.363 --> 00:05:12.224
+which is the controller who is online and in control.
+
+00:05:12.724 --> 00:05:16.330
+You will find the station ID in the controller's ATIS lines.
+
+00:05:16.830 --> 00:05:23.508
+You can check the controller's ATIS field to see if they can accept an oceanic RCL by CPDLC. If they can,
+
+00:05:23.508 --> 00:05:27.070
+it will state this. If it doesn't, use natTrak or voice.
+
+00:05:28.670 --> 00:05:33.342
+This is not a voice process. You send your request from the aircraft, as a message.
+
+00:05:33.842 --> 00:05:37.940
+Here is the oceanic request page in the FMC. Enter the station,
+
+00:05:37.940 --> 00:05:47.047
+which is the controlling controller's ID from the ATIS lines. Then enter your entry point, your estimate, your flight level, and your speed.
+
+00:05:47.547 --> 00:05:50.761
+Use the free text for your maximum flight level,
+
+00:05:50.761 --> 00:05:56.720
+the highest level you can accept at the entry point, for example MAX F L three nine zero.
+
+00:05:57.220 --> 00:06:02.810
+Send it. The controller's reply arrives as a message on the aircraft. Answer it with Wilco,
+
+00:06:02.810 --> 00:06:04.836
+and fly what you are cleared for.
+
+00:06:06.436 --> 00:06:07.968
+After you file on natTrak,
+
+00:06:07.968 --> 00:06:13.092
+you must keep monitoring the website until you reach the oceanic entry point, or O E P.
+
+00:06:13.592 --> 00:06:18.751
+The oceanic controller may send you a reclearance, and it can change your track or route,
+
+00:06:18.751 --> 00:06:23.214
+your flight level, or your speed. The same applies if you requested by CPDLC.
+
+00:06:23.714 --> 00:06:27.215
+If no reclearance has been issued, by natTrak or CPDLC,
+
+00:06:27.215 --> 00:06:31.479
+by the time you reach the O E P, you simply fly what you requested.
+
+00:06:31.979 --> 00:06:36.096
+If you need a different flight level or speed once you are in the NAT,
+
+00:06:36.096 --> 00:06:38.742
+talk to the controller, by CPDLC or by voice.
+
+00:06:40.342 --> 00:06:44.547
+When a clearance arrives it looks like this. It tells you where you are cleared to,
+
+00:06:44.547 --> 00:06:45.611
+and your entry point.
+
+00:06:46.111 --> 00:06:50.612
+Then your route, either a NAT track or a random route with its coordinates.
+
+00:06:51.112 --> 00:06:58.664
+Then your level and speed. From ALLRY at 1621, maintain flight level 350, Mach point eight two.
+
+00:06:59.164 --> 00:07:01.874
+Read it carefully, and fly exactly what it says.
+
+00:07:03.474 --> 00:07:07.232
+If you are inside 30 minutes, request your clearance by voice. First,
+
+00:07:07.232 --> 00:07:10.663
+call the radio station and say you want your oceanic clearance.
+
+00:07:11.163 --> 00:07:15.729
+Gander Radio, Speedbird one two three, request oceanic clearance.
+
+00:07:16.229 --> 00:07:19.429
+Speedbird one two three, Gander Radio, pass your message.
+
+00:07:19.929 --> 00:07:22.151
+Then give the destination, track or route,
+
+00:07:22.151 --> 00:07:25.326
+entry point and estimate, level and highest level, and Mach.
+
+00:07:25.826 --> 00:07:35.496
+Request clearance to London Heathrow via Track Yankee. Estimating ALLRY at one two four zero. Request flight level three five zero,
+
+00:07:35.496 --> 00:07:39.778
+able flight level three seven zero. Mach point eight zero.
+
+00:07:40.278 --> 00:07:44.492
+Gander Oceanic clears Speedbird one two three to London Heathrow via ALLRY,
+
+00:07:44.492 --> 00:07:49.323
+track Yankee. From ALLRY maintain flight level three five zero, Mach point eight zero.
+
+00:07:49.823 --> 00:07:53.301
+Read it all back, and include the T M I from the track message.
+
+00:07:53.801 --> 00:07:57.436
+Cleared to London Heathrow via NAT track Yankee,
+
+00:07:57.436 --> 00:08:04.403
+T M I one one five. From ALLRY maintain flight level three five zero, Mach point eight zero.
+
+00:08:04.903 --> 00:08:07.485
+Speedbird one two three, read-back correct.
+
+00:08:09.085 --> 00:08:13.636
+Now Tango routes. These are fixed routes in the south-east corner of Shanwick,
+
+00:08:13.636 --> 00:08:15.911
+and they do not change from day to day.
+
+00:08:16.411 --> 00:08:22.030
+They come with restrictions on flight levels. T9 is southbound only,
+
+00:08:22.030 --> 00:08:32.027
+on even levels between flight level 300 and 400. T290 is northbound only, on odd levels between flight level 290 and 410.
+
+00:08:32.527 --> 00:08:39.344
+A Tango route still needs an oceanic clearance. So request your R C L at least 30 minutes before you enter,
+
+00:08:39.344 --> 00:08:41.701
+exactly as you would for a NAT track.
+
+00:08:43.301 --> 00:08:48.271
+Now your first call at the oceanic entry point. Give the controller your callsign only.
+
+00:08:48.771 --> 00:08:52.633
+This gives the controller time to find your flight strip and your flight plan.
+
+00:08:53.133 --> 00:08:55.991
+Gander Radio, Speedbird one two three.
+
+00:08:56.491 --> 00:09:01.057
+The controller will then ask for your flight level, your Mach number, and your SELCAL code.
+
+00:09:01.557 --> 00:09:05.866
+Speedbird one two three, Gander Radio, say flight level, Mach number and SELCAL.
+
+00:09:06.366 --> 00:09:12.553
+Flight level three five zero, Mach point eight zero, SELCAL Bravo Papa, Echo Golf.
+
+00:09:13.053 --> 00:09:14.823
+A SELCAL check follows.
+
+00:09:15.323 --> 00:09:18.438
+Speedbird one two three, SELCAL check. Stand by.
+
+00:09:18.938 --> 00:09:22.159
+SELCAL check okay, Speedbird one two three.
+
+00:09:23.759 --> 00:09:24.890
+Next, SELCAL, pronounced cell-cal.
+
+00:09:25.390 --> 00:09:27.826
+On HF radio there is a lot of static,
+
+00:09:27.826 --> 00:09:33.753
+so crews don't listen to the frequency all the time. SELCAL is how a controller calls you.
+
+00:09:34.253 --> 00:09:37.719
+The controller sends your four letter code as two pairs of tones,
+
+00:09:37.719 --> 00:09:41.826
+and your aircraft alerts you with a chime or a light when it hears your code.
+
+00:09:42.326 --> 00:09:47.673
+You can't choose just any letters. Use letters A to S, leaving out I,
+
+00:09:47.673 --> 00:09:56.043
+N and O. Put each pair in alphabetical order, and never repeat a letter. B P, E G is valid. P B, E G is not.
+
+00:09:57.643 --> 00:10:02.520
+Your SELCAL code is entered in your pilot client, before you connect. Here is vPilot,
+
+00:10:02.520 --> 00:10:07.798
+the most popular client on VATSIM, and xPilot. Both have a SELCAL box on the connect window.
+
+00:10:08.298 --> 00:10:13.900
+Your client does not pick it up from your flight plan. If you have not set it up, you must disconnect from the network,
+
+00:10:13.900 --> 00:10:18.090
+and enter the code in the callsign and aircraft selection window, and then connect again.
+
+00:10:18.590 --> 00:10:21.619
+Do it before your flight, so you are not caught out at the boundary.
+
+00:10:23.219 --> 00:10:26.861
+Also add your code to the remarks field of your flight plan,
+
+00:10:26.861 --> 00:10:31.049
+as S E L, slash, and your four letters, so the controller can see it.
+
+00:10:31.549 --> 00:10:38.141
+In this example the code is B P E G, so the remarks end with S E L, slash, B P E G.
+
+00:10:39.741 --> 00:10:42.370
+Once you are in oceanic airspace, fly your route,
+
+00:10:42.370 --> 00:10:46.717
+level and Mach exactly as cleared, because oceanic controllers cannot vector you.
+
+00:10:47.217 --> 00:10:50.033
+Keep a SELCAL watch so the controller can call you.
+
+00:10:50.533 --> 00:10:55.418
+Ten minutes after passing the entry point, set your transponder to 2000.
+
+00:10:57.018 --> 00:11:00.620
+Let's review. First, know your track, or plan your random route,
+
+00:11:00.620 --> 00:11:02.927
+and know your entry point before you fly.
+
+00:11:03.427 --> 00:11:07.900
+Second, set up your SELCAL code in your pilot client before you connect,
+
+00:11:07.900 --> 00:11:09.763
+and add S E L to your remarks.
+
+00:11:10.263 --> 00:11:15.373
+Third, request your oceanic clearance at least 30 minutes before entry,
+
+00:11:15.373 --> 00:11:21.058
+by natTrak, CPDLC or telex, sent to the station in the controller's ATIS lines.
+
+00:11:21.558 --> 00:11:26.873
+If you are inside 30 minutes, call Gander or Shanwick Radio and request it by voice,
+
+00:11:26.873 --> 00:11:28.961
+then read it back with the T M I.
+
+00:11:29.461 --> 00:11:31.855
+On a Tango route, check the level rules,
+
+00:11:31.855 --> 00:11:35.626
+and you still need your R C L at least 30 minutes before entry.
+
+00:11:37.226 --> 00:11:43.353
+Then, at the boundary. Who do you call? It depends on your position. East of 30 west is Shanwick Radio,
+
+00:11:43.353 --> 00:11:47.338
+and west of 30 west is Gander Radio, even when NAT_FSS covers both.
+
+00:11:47.838 --> 00:11:51.598
+Give your callsign only on first contact. Then give your flight level,
+
+00:11:51.598 --> 00:11:53.854
+Mach number and SELCAL code when they ask.
+
+00:11:54.354 --> 00:11:58.962
+Answer the SELCAL check, and ten minutes after entry, squawk 2000.
+
+00:11:59.462 --> 00:12:01.183
+You will find the track list,
+
+00:12:01.183 --> 00:12:05.457
+the position report generator and more at ganderoceanic.ca slash pilots.
+
+00:12:05.957 --> 00:12:08.197
+Safe crossing, and welcome to the NAT.
+

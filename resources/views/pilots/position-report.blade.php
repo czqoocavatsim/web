@@ -4,6 +4,7 @@
 @section('pilot-content')
 <div class="container py-4">
             <h1 class="font-weight-bold blue-text">Position Report Generator</h1>
+            <p class="small text-muted">New to oceanic? <a href="{{ route('pilots.new-to-the-nat') }}">Watch our guide to flying the NAT for the first time</a>.</p>
             <div class="alert bg-czqo-blue-light my-4">
                 This tool <span class="font-weight-bold">does not</span> submit your position report to the Oceanic controller. This tool provides you with an idea of what to say to the controller when sending it via voice or text.
             </div>
