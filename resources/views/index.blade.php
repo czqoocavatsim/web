@@ -264,6 +264,7 @@ body.zh-body .page-footer .text-muted{color:#b4b9c4!important}
             <div class="zh-kicker p">FOR PILOTS</div>
             <h2 class="t">Crossing the Atlantic?</h2>
             <ul class="zh-list">
+                <li><a href="{{ url('/pilots/new-to-the-nat') }}">New to the NAT?</a> <span class="zh-mut">watch our guide</span></li>
                 <li><a href="https://nattrak.vatsim.net/">Get your oceanic clearance</a> <span class="zh-mut">with natTrak</span></li>
                 <li><a href="{{ url('/pilots/tracks') }}">Today's NAT tracks</a></li>
                 <li><a href="{{ url('/pilots/position-report') }}">Position report generator</a></li>
