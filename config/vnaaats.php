@@ -6,6 +6,4 @@
 */
 return [
     'url' => rtrim(env('VNAAATS_URL', 'https://vnaaats.com'), '/'),
-    // Shared secret for GET /api/vnaaats/hours/{cid} (oceanic hours from session_logs). Empty = the endpoint is switched off.
-    'hours_secret' => env('VNAAATS_HOURS_SECRET', ''),
 ];
