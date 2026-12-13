@@ -11,17 +11,12 @@ use Illuminate\Http\Request;
  * Oceanic controlling hours of one controller, for the vNAAATS start-up screen (https://vnaaats.com).
  * They come from session_logs, so only the positions listed in monitored_positions count, and only since the site started logging them.
  *
- *   GET /api/vnaaats/hours/{cid}     header X-VNAAATS-Secret: the value of VNAAATS_HOURS_SECRET (the same one is set on the vNAAATS server)
+ *   GET /api/vnaaats/hours/{cid}     public, like the roster API: hours only, no personal details
  */
 class VnaaatsHoursController extends Controller
 {
     public function show(Request $request, $cid)
     {
-        $secret = (string) config('vnaaats.hours_secret');
-        $given = (string) $request->header('X-VNAAATS-Secret');
-        if ($secret === '' || !hash_equals($secret, $given)) {
-            abort(404); // switched off, or wrong secret: nothing to see
-        }
         if (!ctype_digit((string) $cid)) {
             return response()->json(['error' => 'bad cid'], 400);
         }
