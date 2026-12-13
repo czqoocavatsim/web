@@ -66,6 +66,6 @@ class VnaaatsHoursController extends Controller
             'hoursMonth' => round($month, 1),
             'hoursAll' => round($all, 1),
             'positions' => $positions,
-        ]);
+        ])->header('Access-Control-Allow-Origin', '*'); // public figures: the vNAAATS display reads them from the controller's own browser
     }
 }
