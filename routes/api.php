@@ -43,3 +43,6 @@ Route::get('roster/solocertifications', function (Request $request) {
 
 Route::get('update-homepage/general', [PrimaryViewsController::class, 'homeUpdate']);
 Route::get('update-homepage/controllers/{status}', [PrimaryViewsController::class, 'updateControllers']);
+
+// vNAAATS asks for a controller's oceanic hours (guarded by a shared secret, see the controller)
+Route::get('vnaaats/hours/{cid}', [\App\Http\Controllers\Api\VnaaatsHoursController::class, 'show']);
