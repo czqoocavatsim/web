@@ -5,10 +5,9 @@
 <div class="container py-4">
     <h1 class="font-weight-bold blue-text">Flying the NAT for the first time?</h1>
     <p class="text-muted">A basic guide to oceanic for pilots. About 12 minutes, with captions.</p>
-    <video id="natVideo" controls preload="metadata" class="w-100 rounded z-depth-1" crossorigin="anonymous">
-        <source src="/assets/resources/media/pilots/flying-the-nat-for-the-first-time.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="/assets/resources/media/pilots/flying-the-nat-for-the-first-time.vtt" default>
-    </video>
+    <div class="z-depth-1 rounded" style="aspect-ratio: 16 / 9; overflow: hidden;">
+        <iframe id="natVideo" class="w-100 h-100" style="border: 0; display: block;" src="https://www.youtube-nocookie.com/embed/SOfWmrboy_Y?rel=0&enablejsapi=1" title="Flying the NAT for the first time" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen frameborder="0"></iframe>
+    </div>
     <h5 class="fw-600 mt-4 mb-2">Jump to</h5>
     <div>
                 <button type="button" class="btn btn-sm btn-outline-primary m-1 nat-chapter" data-t="15">0:15 What is the NAT?</button>
@@ -48,8 +47,11 @@
 document.querySelectorAll('.nat-chapter').forEach(function (b) {
     b.addEventListener('click', function () {
         var v = document.getElementById('natVideo');
-        v.currentTime = parseInt(b.dataset.t, 10);
-        v.play();
+        var send = function (func, args) {
+            v.contentWindow.postMessage(JSON.stringify({event: 'command', func: func, args: args || []}), '*');
+        };
+        send('seekTo', [parseInt(b.dataset.t, 10), true]);
+        send('playVideo');
         v.scrollIntoView({behavior: 'smooth', block: 'center'});
     });
 });
