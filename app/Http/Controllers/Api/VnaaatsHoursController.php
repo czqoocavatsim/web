@@ -53,7 +53,7 @@ class VnaaatsHoursController extends Controller
 
         arsort($perPosition);
         $positions = [];
-        foreach (array_slice($perPosition, 0, 6, true) as $callsign => $hours) {
+        foreach (array_slice($perPosition, 0, 12, true) as $callsign => $hours) {
             if ($hours >= 0.05) {
                 $positions[] = ['position' => $callsign, 'hours' => round($hours, 1)];
             }
