@@ -69,12 +69,18 @@ class ApplicationsController extends Controller
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         $output = curl_exec($ch);
         curl_close($ch);
 
         //Create json and hours int
-        $hoursObj = json_decode($output);
-        $hoursTotal = (int)$hoursObj->c1 + (int)$hoursObj->c3 + (int)$hoursObj->i1 + (int)$hoursObj->i3;
+        $hoursObj = json_decode((string) $output);
+        if (!is_object($hoursObj)) {
+            // VATSIM's stats service did not answer properly: say so instead of failing with a 500
+            return view('training.applications.apply')->with('allowed', 'unavailable');
+        }
+        $hoursTotal = (int)($hoursObj->c1 ?? 0) + (int)($hoursObj->c3 ?? 0) + (int)($hoursObj->i1 ?? 0) + (int)($hoursObj->i3 ?? 0);
 
         //Redirect if hours aren't 50
         if ($hoursTotal < 50) {
@@ -339,12 +345,20 @@ class ApplicationsController extends Controller
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         $output = curl_exec($ch);
         curl_close($ch);
 
-        //Create json and hours int
-        $hoursObj = json_decode($output);
-        $hoursTotal = intval($hoursObj->c1) + intval($hoursObj->c2) + intval($hoursObj->c3) + intval($hoursObj->i1) + intval($hoursObj->i2) + intval($hoursObj->i3) + intval($hoursObj->sup) + intval($hoursObj->adm);
+        //Create json and hours int (if VATSIM's stats service does not answer, show the page without the hours instead of failing)
+        $hoursObj = json_decode((string) $output);
+        if (!is_object($hoursObj)) {
+            $hoursObj = (object) [];
+        }
+        $hoursTotal = 0;
+        foreach (['c1', 'c2', 'c3', 'i1', 'i2', 'i3', 'sup', 'adm'] as $field) {
+            $hoursTotal += intval($hoursObj->$field ?? 0);
+        }
 
         //Redirect
         return view('admin.training.applications.view', compact('application', 'referees', 'latestUpdate', 'comments', 'hoursTotal', 'hoursObj'));
