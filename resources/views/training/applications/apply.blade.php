@@ -5,6 +5,19 @@
 
 @switch($allowed)
 
+@case('unavailable')
+
+<div class="container py-4">
+    <p style="font-size: 1.2em;">
+        We could not check your controlling hours with VATSIM just now, so we cannot open the application. This is a temporary problem with VATSIM's statistics service, not with your account.
+    </p>
+    <p style="font-size: 1.2em;" class="mt-3">
+        Please try again in a few minutes. If it keeps happening, contact us with a support ticket.
+    </p>
+</div>
+
+@break
+
 @case('true')
 
 <div class="container py-4">

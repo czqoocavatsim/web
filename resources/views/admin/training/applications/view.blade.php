@@ -61,7 +61,7 @@
             <h5>Network Activity</h5>
             <ul class="list-unstyled">
                 <li>Hours on C1+: {{$hoursTotal}}</li>
-                <li>Total ATC Hours: {{$hoursObj->atc}}</li>
+                <li>Total ATC Hours: {{$hoursObj->atc ?? 0}}</li>
                 <li class="mt-3 mb-2">
                     <a target="_blank" href="https://stats.vatsim.net/search_id.php?id={{$application->user->id}}" style="text-decoration:none;"><span class="blue-text"><i class="fas fa-chevron-right"></i></span> &nbsp; <span class="text-body">Go to VATSIM Stats</span></a>
                 </li>
