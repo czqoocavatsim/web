@@ -90,6 +90,31 @@ class RosterMember extends Model
         }
     }
 
+    /**
+     * Hours needed this year to stay active: none if certified in Q4, 3 if certified in Q3, otherwise 6.
+     */
+    public function requiredHours(): int
+    {
+        if ($this->certified_in_q4) {
+            return 0;
+        }
+        return $this->certified_in_q3 ? 3 : 6;
+    }
+
+    /**
+     * Set the member active as soon as their hours meet the requirement (the nightly job only looks once a day, so
+     * someone who has just reached it would otherwise show as Inactive until after 23:55). Never makes anyone inactive.
+     * The caller saves. Returns true if the status changed.
+     */
+    public function activateIfCurrencyMet(): bool
+    {
+        if (!$this->active && $this->currency > 0 && $this->currency >= $this->requiredHours()) {
+            $this->active = 1;
+            return true;
+        }
+        return false;
+    }
+
     public function activePretty()
     {
         if ($this->active) {

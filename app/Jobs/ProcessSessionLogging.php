@@ -492,6 +492,7 @@ class ProcessSessionLogging implements ShouldQueue
                     if (($rosterMember->certification == 'certified' || $rosterMember->certification == 'training')) {
                         $rosterMember->currency += $log->session_start->floatDiffInMinutes(Carbon::now()) / 60;
                         $rosterMember->monthly_hours += $log->session_start->floatDiffInMinutes(Carbon::now()) / 60;
+                        $rosterMember->activateIfCurrencyMet();
                         $rosterMember->save();
                     }
                 }
