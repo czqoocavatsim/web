@@ -68,6 +68,7 @@ class BackfillCzqoFssHours extends Command
             if ($counts) {
                 $member->currency += $hours;
                 $member->monthly_hours += $hours;
+                $member->activateIfCurrencyMet();
                 $member->save();
             }
             $total += $hours;

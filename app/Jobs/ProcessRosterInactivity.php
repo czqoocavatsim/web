@@ -137,8 +137,8 @@ class ProcessRosterInactivity implements ShouldQueue
                 }
             }
 
-            // If Currency is greater than 1, set status active
-            if($currency > $hrsRequired){
+            // Reaching the required hours (exactly six counts) sets the status active
+            if($currency > 0 && $currency >= $hrsRequired){
                 $active_status = 1;
             }
 
