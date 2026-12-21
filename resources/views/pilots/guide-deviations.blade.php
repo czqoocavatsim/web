@@ -8,6 +8,8 @@
 
     <div class="alert bg-czqo-blue-light"><strong>The short answer:</strong> you need a clearance to leave your route, even for weather. Ask early. If you are waiting for a reply, the steps below keep you safe. If the controller gives you an instruction, follow it.</div>
 
+    @include('pilots.partials.guide-video', ['file' => 'deviations-explained', 'title' => 'Deviations and contingencies'])
+
     <h4 class="blue-text mt-4">Weather deviations</h4>
     <ol>
         <li><strong>Ask early</strong> by CPDLC or voice, and say how far you want to go, for example &ldquo;request deviation up to 20 miles left of track because of weather&rdquo;. If it is urgent, say &ldquo;WEATHER DEVIATION REQUIRED&rdquo;. Use &ldquo;PAN PAN&rdquo; (preferably three times) if the situation calls for it.</li>

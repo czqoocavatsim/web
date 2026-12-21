@@ -8,6 +8,8 @@
 
     <div class="alert bg-czqo-blue-light"><strong>The short answer:</strong> you may fly up to 2 NM to the <strong>right</strong> of your route. Never to the left. You do not need a clearance and you do not need to tell ATC.</div>
 
+    @include('pilots.partials.guide-video', ['file' => 'slop-explained', 'title' => 'What is SLOP, and do I need it?'])
+
     <h4 class="blue-text mt-4">Why do it?</h4>
     <p>Modern navigation is so precise that two aircraft on the same route can end up in exactly the same place. Over the ocean a controller cannot step in quickly, so a small random offset adds a safety margin. This is called SLOP, the Strategic Lateral Offset Procedures, and it is standard across the NAT region.</p>
 

@@ -17,6 +17,16 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 z-depth-1">
+                <div class="card-body">
+                    <span class="badge badge-primary mb-2">New</span>
+                    <h5 class="font-weight-bold">Your ocean crossing, step by step</h5>
+                    <p class="mb-3">About 3&frac12; minutes. The whole crossing in six simple steps: plan, get your clearance, call the controller, enter, cross and leave.</p>
+                    <a class="btn btn-primary" href="{{ route('pilots.guide-crossing') }}">Watch the guide</a>
+                </div>
+            </div>
+        </div>
     </div>
 
     <h4 class="blue-text mt-4">Short guides</h4>
@@ -36,8 +46,8 @@
             <div class="card h-100 z-depth-1">
                 <div class="card-body">
                     <h5 class="font-weight-bold">How do I log on to CPDLC?</h5>
-                    <p class="mb-3">Voice first, then the right logon code for Gander, Shanwick or NAT_FSS.</p>
-                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-cpdlc') }}">Read the guide</a>
+                    <p class="mb-3">About 2 minutes. Voice first, then the right logon code for Gander, Shanwick or NAT_FSS.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-cpdlc') }}">Watch the guide</a>
                 </div>
             </div>
         </div>
@@ -45,8 +55,8 @@
             <div class="card h-100 z-depth-1">
                 <div class="card-body">
                     <h5 class="font-weight-bold">What do I say in a position report?</h5>
-                    <p class="mb-3">What goes in a NAT position report, with an example, and when ADS-B or ADS-C means you can skip it.</p>
-                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-position-reports') }}">Read the guide</a>
+                    <p class="mb-3">About 2 minutes. What goes in a NAT position report, with an example, and when ADS-B or ADS-C means you can skip it.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-position-reports') }}">Watch the guide</a>
                 </div>
             </div>
         </div>
@@ -54,8 +64,8 @@
             <div class="card h-100 z-depth-1">
                 <div class="card-body">
                     <h5 class="font-weight-bold">What is SLOP, and do I need it?</h5>
-                    <p class="mb-3">Why you may fly up to 2 NM right of your route, and the rules for doing it.</p>
-                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-slop') }}">Read the guide</a>
+                    <p class="mb-3">About 1&frac12; minutes. Why you may fly up to 2 NM right of your route, and the rules for doing it.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-slop') }}">Watch the guide</a>
                 </div>
             </div>
         </div>
@@ -63,8 +73,8 @@
             <div class="card h-100 z-depth-1">
                 <div class="card-body">
                     <h5 class="font-weight-bold">What if I need to deviate, or something goes wrong?</h5>
-                    <p class="mb-3">Weather deviations, what to do when you cannot continue as cleared, and what to do if you lose contact.</p>
-                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-deviations') }}">Read the guide</a>
+                    <p class="mb-3">About 3 minutes. Weather deviations, what to do when you cannot continue as cleared, and what to do if you lose contact.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-deviations') }}">Watch the guide</a>
                 </div>
             </div>
         </div>

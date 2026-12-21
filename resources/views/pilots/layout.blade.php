@@ -30,6 +30,14 @@
                         </div>
                     </li>
                 </a>
+                <a class="myczqo-tab {{ request()->routeIs('pilots.guide-crossing') ? 'active' : ''}} no-click" data-myczqo-tab="none" href="{{route('pilots.guide-crossing')}}">
+                    <li class="w-100">
+                        <div class="d-flex h-100 flex-row justify-content-left align-items-center">
+                            <i style="font-size: 1.6em; margin-right: 10px;" class="fas fa-route fa-fw"></i>
+                            <span style="font-size: 1.1em;">Your ocean crossing</span>
+                        </div>
+                    </li>
+                </a>
                 <a class="myczqo-tab {{ request()->routeIs('pilots.guide-selcal') ? 'active' : ''}} no-click" data-myczqo-tab="none" href="{{route('pilots.guide-selcal')}}">
                     <li class="w-100">
                         <div class="d-flex h-100 flex-row justify-content-left align-items-center">

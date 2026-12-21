@@ -8,6 +8,8 @@
 
     <div class="alert bg-czqo-blue-light"><strong>The short answer:</strong> if your aircraft has working ADS-B or ADS-C, the controller can see where you are and you do not give voice position reports. If you do not, report at every published reporting point (or at every significant point, or every ten degrees of longitude, whichever is more often on a route without reporting points).</div>
 
+    @include('pilots.partials.guide-video', ['file' => 'position-reports-explained', 'title' => 'What do I say in a position report?'])
+
     <h4 class="blue-text mt-4">What goes in a position report</h4>
     <ol>
         <li>Your current position and the time you crossed it</li>

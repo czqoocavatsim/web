@@ -1,0 +1,122 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.123
+Your ocean crossing, step by step. This is the whole trip in six simple steps.
+
+00:00:06.823 --> 00:00:08.529
+Step one. Plan your flight.
+
+00:00:08.929 --> 00:00:11.105
+Step two. Get your oceanic clearance.
+
+00:00:11.505 --> 00:00:13.916
+Step three. Call the oceanic controller.
+
+00:00:14.316 --> 00:00:16.620
+Step four. Enter oceanic airspace.
+
+00:00:17.020 --> 00:00:18.897
+Step five. Cross the ocean.
+
+00:00:19.297 --> 00:00:21.601
+Step six. Leave oceanic airspace.
+
+00:00:23.301 --> 00:00:30.320
+Choose a NAT track if one fits your direction. If not, plan a random route. Planning tools like SimBrief can make one for you.
+
+00:00:30.720 --> 00:00:35.136
+Speed over the ocean is given as a Mach number, not an indicated airspeed.
+
+00:00:35.536 --> 00:00:40.656
+Set your simulator time correctly. Your estimate for the oceanic entry point depends on it.
+
+00:00:41.056 --> 00:00:48.224
+Enter your SELCAL code in your pilot client before you connect, and add SEL/XXXX to your flight plan remarks.
+
+00:00:49.924 --> 00:00:55.279
+You need a second clearance for the ocean. It is separate from the one you got at your departure airport.
+
+00:00:55.679 --> 00:01:00.692
+Send your request at least thirty minutes before your oceanic entry point. Earlier is fine.
+
+00:01:01.092 --> 00:01:07.193
+Use natTrak, or CPDLC or telex if the controller accepts it. Otherwise, ask by voice.
+
+00:01:07.593 --> 00:01:13.993
+Your request needs your entry point and estimate, your track or route, your Mach, your level, and the highest level you can accept.
+
+00:01:14.393 --> 00:01:19.492
+Inside thirty minutes, ask by voice. And never enter oceanic airspace without a clearance.
+
+00:01:21.192 --> 00:01:27.699
+Keep the natTrak page open until you reach the entry point. A controller may change your clearance, and the change shows there.
+
+00:01:28.099 --> 00:01:32.365
+A change is called a reclearance. The changed item is marked with a slash.
+
+00:01:32.765 --> 00:01:35.347
+If nothing changes, fly what you requested.
+
+00:01:37.047 --> 00:01:42.273
+Call by voice first, even if you plan to use C P D L C. You can log on afterwards.
+
+00:01:42.673 --> 00:01:47.089
+On first contact, give your callsign only. The controller will ask for the rest.
+
+00:01:47.489 --> 00:01:52.652
+If you are east of thirty west, call Shanwick Radio. If you are west of it, call Gander Radio.
+
+00:01:53.052 --> 00:01:57.340
+H F radio is noisy, so speak slowly and say your callsign twice.
+
+00:01:59.040 --> 00:02:03.712
+The pilot calls with the callsign only. Gander Radio, Speedbird one two three.
+
+00:02:04.112 --> 00:02:10.747
+The controller asks for the details. Speedbird one two three, Gander Radio. Say flight level, Mach and Cell-cal.
+
+00:02:11.147 --> 00:02:17.462
+The pilot answers. Flight level three five zero, Mach point eight zero, Cell-cal, Bravo, Charlie, Delta, Echo.
+
+00:02:17.862 --> 00:02:22.000
+Then the controller runs the Cell-cal check, and your pilot client alerts you.
+
+00:02:23.700 --> 00:02:27.946
+Fly your route exactly as cleared. Oceanic controllers cannot vector you.
+
+00:02:28.346 --> 00:02:30.244
+Hold your cleared level and Mach.
+
+00:02:30.644 --> 00:02:35.295
+Squawk 2000 within ten minutes after the oceanic entry point.
+
+00:02:35.695 --> 00:02:40.858
+If your estimate for the entry point changes by three minutes or more, tell A T C the new estimate.
+
+00:02:42.558 --> 00:02:48.979
+Keep your Cell-cal watch. When the controller calls you, your pilot client sounds an alert and shows, Cell-cal alert received.
+
+00:02:49.379 --> 00:02:54.947
+If your aircraft has no A D S B or A D S C, make position reports at each reporting point.
+
+00:02:55.347 --> 00:03:00.318
+You may fly an offset of up to two nautical miles to the right of your route. Never to the left.
+
+00:03:00.718 --> 00:03:05.454
+If there is weather ahead, ask early. You need a clearance to leave your route, even for weather.
+
+00:03:07.154 --> 00:03:11.804
+The controller will tell you which station to contact next, or to monitor Unicom.
+
+00:03:12.204 --> 00:03:14.828
+Answer the message before you change frequency.
+
+00:03:15.228 --> 00:03:18.215
+Then you are back in domestic airspace. Well done.
+
+00:03:19.915 --> 00:03:22.262
+Plan. Request. Call. Enter. Cross. Leave.
+
+00:03:22.662 --> 00:03:27.590
+More short guides for pilots are at ganderoceanic.ca/pilots/guides.
+

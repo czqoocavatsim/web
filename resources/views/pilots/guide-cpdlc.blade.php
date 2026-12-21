@@ -8,6 +8,8 @@
 
     <div class="alert bg-czqo-blue-light"><strong>The short answer:</strong> CPDLC does not replace first voice contact. Call the oceanic controller by voice first, do a SELCAL check, and log on to CPDLC after that. Controllers expect voice contact before they accept a logon.</div>
 
+    @include('pilots.partials.guide-video', ['file' => 'cpdlc-logon-explained', 'title' => 'How do I log on to CPDLC?'])
+
     <h4 class="blue-text mt-4">What you need</h4>
     <ul>
         <li>A <a href="https://hoppie.nl/acars/system/register.html" target="_blank" rel="noopener">Hoppie ACARS account</a>. Your logon code is emailed to you.</li>
