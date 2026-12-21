@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.528
+Why can I hear other aircraft's SELCAL tones on the frequency? Here is the short answer.
+
+00:00:07.378 --> 00:00:09.767
+SELCAL is short for selective calling.
+
+00:00:10.217 --> 00:00:18.516
+HF radio is full of static, so crews do not sit listening to it for hours. Instead the controller sends a four letter code, as two pairs of tones.
+
+00:00:18.966 --> 00:00:23.830
+In a real aircraft, a decoder listens, and rings a chime only when it hears its own code.
+
+00:00:25.680 --> 00:00:30.693
+The tones go out on the frequency, so every aircraft listening hears every SELCAL call.
+
+00:00:31.143 --> 00:00:40.317
+That is exactly how it works in the real world. The decoder in each aircraft ignores any code that is not its own, so the crew only hear a chime for their own aircraft.
+
+00:00:42.167 --> 00:00:45.089
+On VATSIM, your pilot client is the decoder box.
+
+00:00:45.539 --> 00:00:50.958
+When the controller sends your code, it sounds an alert tone and shows the message, SELCAL alert received.
+
+00:00:51.408 --> 00:00:56.037
+Other aircraft's tones are still heard on the frequency, but your client stays silent.
+
+00:00:57.787 --> 00:01:01.073
+Let us listen. Your code is Bravo, Charlie, Delta, Echo.
+
+00:01:04.523 --> 00:01:08.960
+That was Foxtrot, Golf, Mike, Papa. Not your code, so your client stays silent.
+
+00:01:12.910 --> 00:01:20.654
+Bravo, Charlie, Delta, Echo. That is your code. Your client sounds the alert, and shows, SELCAL alert received. Now reply to the controller.
+
+00:01:24.104 --> 00:01:28.008
+Juliet, Lima, Quebec, Romeo. Another aircraft, so no alert.
+
+00:01:29.758 --> 00:01:36.841
+Enter your SELCAL code in your pilot client before you connect, and add SEL, slash, your four letter code, to your flight plan remarks.
+
+00:01:37.291 --> 00:01:42.560
+On first contact give your callsign only. The controller will ask for your SELCAL and run a check.
+
+00:01:43.010 --> 00:01:47.640
+Then just wait. When your client shows SELCAL alert received, reply to the controller.
+
