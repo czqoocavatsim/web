@@ -28,6 +28,42 @@
         <div class="col-md-6 mb-4">
             <div class="card h-100 z-depth-1">
                 <div class="card-body">
+                    <h5 class="font-weight-bold">CPDLC logon</h5>
+                    <p class="mb-3">Voice first, then the right logon code for Gander, Shanwick or NAT_FSS.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-cpdlc') }}">Read the guide</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 z-depth-1">
+                <div class="card-body">
+                    <h5 class="font-weight-bold">Position reports</h5>
+                    <p class="mb-3">What goes in a NAT position report, with an example, and when ADS-B or ADS-C means you can skip it.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-position-reports') }}">Read the guide</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 z-depth-1">
+                <div class="card-body">
+                    <h5 class="font-weight-bold">SLOP offsets</h5>
+                    <p class="mb-3">Why you may fly up to 2 NM right of your route, and the rules for doing it.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-slop') }}">Read the guide</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 z-depth-1">
+                <div class="card-body">
+                    <h5 class="font-weight-bold">Weather deviations and contingencies</h5>
+                    <p class="mb-3">What to do when you need to deviate, cannot continue as cleared, or lose contact.</p>
+                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-deviations') }}">Read the guide</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 z-depth-1">
+                <div class="card-body">
                     <h5 class="font-weight-bold">Requesting your oceanic clearance</h5>
                     <p class="mb-3">Fill in the details and we write the request for you, ready to send on natTrak, by CPDLC or by voice.</p>
                     <a class="btn btn-outline-primary" href="{{ route('pilots.oceanic-clearance') }}">Oceanic Clearance generator</a>
