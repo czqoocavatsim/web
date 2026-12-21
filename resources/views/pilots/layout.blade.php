@@ -19,6 +19,27 @@
                 </a>
                 <li class="w-100 my-3" style="border:none;">
                     <div class="d-flex h-100 flex-row justify-content-left align-items-center">
+                        <span style="font-size: 1em;" class="text-muted">SHORT GUIDES</span>
+                    </div>
+                </li>
+                <a class="myczqo-tab {{ request()->routeIs('pilots.guides') ? 'active' : ''}} no-click" data-myczqo-tab="none" href="{{route('pilots.guides')}}">
+                    <li class="w-100">
+                        <div class="d-flex h-100 flex-row justify-content-left align-items-center">
+                            <i style="font-size: 1.6em; margin-right: 10px;" class="fas fa-list fa-fw"></i>
+                            <span style="font-size: 1.1em;">All guides</span>
+                        </div>
+                    </li>
+                </a>
+                <a class="myczqo-tab {{ request()->routeIs('pilots.guide-selcal') ? 'active' : ''}} no-click" data-myczqo-tab="none" href="{{route('pilots.guide-selcal')}}">
+                    <li class="w-100">
+                        <div class="d-flex h-100 flex-row justify-content-left align-items-center">
+                            <i style="font-size: 1.6em; margin-right: 10px;" class="fas fa-headset fa-fw"></i>
+                            <span style="font-size: 1.1em;">SELCAL tones</span>
+                        </div>
+                    </li>
+                </a>
+                <li class="w-100 my-3" style="border:none;">
+                    <div class="d-flex h-100 flex-row justify-content-left align-items-center">
                         <span style="font-size: 1em;" class="text-muted">GENERATORS</span>
                     </div>
                 </li>
