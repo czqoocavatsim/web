@@ -52,7 +52,11 @@ Route::get('/atc/resources', [PublicationsController::class, 'atcResources'])->n
 Route::view('/pilots', 'pilots.index');
 Route::view('/pilots/new-to-the-nat', 'pilots.new-to-the-nat')->name('pilots.new-to-the-nat');
 Route::view('/pilots/guides', 'pilots.guides')->name('pilots.guides');
+Route::view('/pilots/guides/crossing', 'pilots.guide-crossing')->name('pilots.guide-crossing');
 Route::view('/pilots/guides/selcal', 'pilots.guide-selcal')->name('pilots.guide-selcal');
+Route::view('/pilots/guides/position-reports', 'pilots.guide-position-reports')->name('pilots.guide-position-reports');
+Route::view('/pilots/guides/cpdlc', 'pilots.guide-cpdlc')->name('pilots.guide-cpdlc');
+Route::view('/pilots/guides/slop', 'pilots.guide-slop')->name('pilots.guide-slop');
 Route::view('/pilots/oceanic-clearance', 'pilots.oceanic-clearance')->name('pilots.oceanic-clearance');
 Route::view('/pilots/position-report', 'pilots.position-report')->name('pilots.position-report');
 Route::view('/pilots/tracks', 'pilots.tracks')->name('pilots.tracks');

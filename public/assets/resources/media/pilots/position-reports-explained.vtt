@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.653
+What do you say in a position report over the Nat? Here is the short answer.
+
+00:00:06.353 --> 00:00:10.812
+With working ADS-B or ADS-C, you do not give voice position reports.
+
+00:00:11.212 --> 00:00:16.140
+The controller can see where you are. If you do not have them, report at each reporting point.
+
+00:00:17.840 --> 00:00:20.272
+Report at every published reporting point.
+
+00:00:20.672 --> 00:00:28.075
+On a route with no reporting points, report at every significant point, or every ten degrees of longitude, whichever is more often.
+
+00:00:28.475 --> 00:00:30.736
+Report when you reach a new flight level.
+
+00:00:31.136 --> 00:00:36.235
+And if your estimate for the next point changes by three minutes or more, send a revised estimate.
+
+00:00:37.935 --> 00:00:40.388
+One. Your position, and the time you crossed it.
+
+00:00:40.788 --> 00:00:42.303
+Two. Your flight level.
+
+00:00:42.703 --> 00:00:45.071
+Three. The next point, and your estimate for it.
+
+00:00:45.471 --> 00:00:48.287
+Four. The point after that. No estimate is needed.
+
+00:00:49.987 --> 00:00:55.363
+The pilot starts with the message type. Shanwick Radio, Swissair one hundred, with position report.
+
+00:00:55.763 --> 00:00:58.088
+The controller replies, pass your message.
+
+00:00:58.488 --> 00:01:11.224
+The pilot gives the report. Passing Resno at time one two three five, flight level three three zero, estimating five six north, zero two zero west at one three one zero, five six north, zero three zero west next.
+
+00:01:11.624 --> 00:01:13.395
+The controller reads it back.
+
+00:01:13.795 --> 00:01:15.864
+And the pilot confirms. Correct.
+
+00:01:17.564 --> 00:01:22.428
+Say the message type first, for example, with position report, or with revised estimate.
+
+00:01:22.828 --> 00:01:26.583
+Times are four digits in Zulu. Say each digit on its own.
+
+00:01:26.983 --> 00:01:32.444
+Over the ocean, give latitude and longitude, like five seven north, zero two zero west.
+
+00:01:32.844 --> 00:01:35.340
+If the controller's readback is wrong, correct it.
+
+00:01:35.740 --> 00:01:39.708
+After the oceanic exit point, you only need to say, Domestic next.
+
+00:01:41.408 --> 00:01:44.160
+Position, level, next estimate, then the next point.
+
+00:01:44.560 --> 00:01:48.550
+More guides at ganderoceanic.ca/pilots/guides.
+
