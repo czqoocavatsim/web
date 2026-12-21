@@ -70,14 +70,6 @@
                         </div>
                     </li>
                 </a>
-                <a class="myczqo-tab {{ request()->routeIs('pilots.guide-deviations') ? 'active' : ''}} no-click" data-myczqo-tab="none" href="{{route('pilots.guide-deviations')}}">
-                    <li class="w-100">
-                        <div class="d-flex h-100 flex-row justify-content-left align-items-center">
-                            <i style="font-size: 1.6em; margin-right: 10px;" class="fas fa-cloud-showers-heavy fa-fw"></i>
-                            <span style="font-size: 1.1em;">Deviations</span>
-                        </div>
-                    </li>
-                </a>
                 <li class="w-100 my-3" style="border:none;">
                     <div class="d-flex h-100 flex-row justify-content-left align-items-center">
                         <span style="font-size: 1em;" class="text-muted">GENERATORS</span>

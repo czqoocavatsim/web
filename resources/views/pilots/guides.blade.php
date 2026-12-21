@@ -1,6 +1,6 @@
 @extends('pilots.layout')
 @section('title', 'Pilot guides - ')
-@section('description', 'Short guides for pilots flying the North Atlantic on VATSIM: flying the NAT for the first time, SELCAL, CPDLC logon, position reports, SLOP and deviations.')
+@section('description', 'Short guides for pilots flying the North Atlantic on VATSIM: flying the NAT for the first time, SELCAL, CPDLC logon, position reports and SLOP.')
 @section('pilot-content')
 <div class="container py-4">
     <h1 class="font-weight-bold blue-text">Pilot guides</h1>
@@ -66,15 +66,6 @@
                     <h5 class="font-weight-bold">What is SLOP, and do I need it?</h5>
                     <p class="mb-3">About 1&frac12; minutes. Why you may fly up to 2 NM right of your route, and the rules for doing it.</p>
                     <a class="btn btn-outline-primary" href="{{ route('pilots.guide-slop') }}">Watch the guide</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 z-depth-1">
-                <div class="card-body">
-                    <h5 class="font-weight-bold">What if I need to deviate, or something goes wrong?</h5>
-                    <p class="mb-3">About 3 minutes. Weather deviations, what to do when you cannot continue as cleared, and what to do if you lose contact.</p>
-                    <a class="btn btn-outline-primary" href="{{ route('pilots.guide-deviations') }}">Watch the guide</a>
                 </div>
             </div>
         </div>

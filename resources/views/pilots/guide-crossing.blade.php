@@ -54,7 +54,7 @@
         <li>Keep your SELCAL watch. When the controller calls you, your pilot client sounds an alert and shows <em>SELCAL alert received</em>. See <a href="{{ route('pilots.guide-selcal') }}">why you can hear other aircraft's tones</a>.</li>
         <li>If your aircraft has no ADS-B or ADS-C, make position reports at each reporting point. See the <a href="{{ route('pilots.guide-position-reports') }}">position reports guide</a>.</li>
         <li>You may fly an offset of up to 2 NM to the right of your route, never to the left. See the <a href="{{ route('pilots.guide-slop') }}">SLOP guide</a>.</li>
-        <li>Weather ahead? Ask early. You need a clearance to leave your route, even for weather. See <a href="{{ route('pilots.guide-deviations') }}">deviations and contingencies</a>.</li>
+        <li>Weather ahead? Ask early. You need a clearance to leave your route, even for weather.</li>
     </ul>
 
     <h4 class="blue-text mt-4">6. Leave oceanic airspace</h4>
