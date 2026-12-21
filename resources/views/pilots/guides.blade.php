@@ -11,7 +11,7 @@
                 <div class="card-body">
                     <span class="badge badge-primary mb-2">New</span>
                     <h5 class="font-weight-bold">Why can I hear other aircraft's SELCAL tones?</h5>
-                    <p class="mb-3">About 1&frac12; minutes. Why every pilot on the frequency hears every SELCAL call, how it works in the real world, and why on VATSIM you are the decoder.</p>
+                    <p class="mb-3">About 1&frac12; minutes. Why every pilot on the frequency hears every SELCAL call, how it works in the real world, and how your pilot client acts as the decoder.</p>
                     <a class="btn btn-primary" href="{{ route('pilots.guide-selcal') }}">Watch the guide</a>
                 </div>
             </div>
