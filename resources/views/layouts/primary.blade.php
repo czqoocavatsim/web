@@ -123,6 +123,10 @@
                         &nbsp;
                         •
                         &nbsp;
+                        <a href="{{route('support.vnaaats')}}" class="font-weight-bold black-text">Support vNAAATS</a>
+                        &nbsp;
+                        •
+                        &nbsp;
                         <a href="{{route('staff')}}" class="font-weight-bold black-text">Contact Us</a>
                         &nbsp;
                         •
@@ -165,6 +169,9 @@
                         </li>
                         <li>
                             <a class="text-body fw-600" href="{{route('policies')}}">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a class="text-body fw-600" href="{{route('support.vnaaats')}}">Support vNAAATS</a>
                         </li>
                     </ul>
                     <div>
