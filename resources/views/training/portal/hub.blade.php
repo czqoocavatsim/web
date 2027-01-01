@@ -9,7 +9,7 @@
         'application' => ['Start your application', route('training.applications.apply')],
         'review' => ['View your application', ($app = Auth::user()->pendingApplication()) ? route('training.applications.show', $app->reference_id) : route('training.applications.showall')],
         'exam' => ['Go to the entrance exam', route('training.exam.show')],
-        'session' => ['Submit your availability', route('training.portal.availability')],
+        'session' => ['Add your availability', route('training.availability-calendar')],
     ];
 @endphp
 <div class="container py-4">
