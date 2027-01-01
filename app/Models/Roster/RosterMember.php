@@ -102,6 +102,43 @@ class RosterMember extends Model
     }
 
     /**
+     * Hours this member needed in the given calendar year, or null if they were not certified yet that year.
+     * Uses the Q3/Q4 flags AND the certification date and takes the lower figure, so a flag that has already been
+     * reset for the new year can never make someone owe more hours than they really did.
+     */
+    public function requiredHoursForYear(int $year): ?int
+    {
+        $required = $this->requiredHours();
+
+        if ($this->date_certified) {
+            $date = Carbon::parse($this->date_certified);
+            if ($date->year > $year) {
+                return null;
+            }
+            if ($date->year === $year) {
+                $byDate = $date->month >= 10 ? 0 : ($date->month >= 7 ? 3 : 6);
+                $required = min($required, $byDate);
+            }
+        }
+
+        return $required;
+    }
+
+    /**
+     * True only for a certified controller who is on the roster for that year and logged fewer hours than required.
+     * Exactly the required number of hours counts as meeting it.
+     */
+    public function isBelowRequirementFor(float $hours, int $year): bool
+    {
+        if ($this->certification !== 'certified') {
+            return false;
+        }
+        $required = $this->requiredHoursForYear($year);
+
+        return $required !== null && $hours < $required;
+    }
+
+    /**
      * Set the member active as soon as their hours meet the requirement (the nightly job only looks once a day, so
      * someone who has just reached it would otherwise show as Inactive until after 23:55). Never makes anyone inactive.
      * The caller saves. Returns true if the status changed.

@@ -3,9 +3,9 @@
 @section('to-line', 'Hi '. $user->fullName('F') . ',')
 
 @section('message-content')
-<p>You have been removed from the Gander Oceanic controller roster. This means you cannot control any Gander Oceanic position on the VATSIM network. You may apply to regain your certification at any time in the future.</p>
+<p>You have been removed from the Gander Oceanic controller roster. You are no longer authorised to control any position within Gander Shanwick or New York Oceanic airspace.</p>
 <p>
-    If you believe this is a mistake or have any questions, please email the <a href="{{route('staff')}}">FIR Director.</a>
+    If you believe this is an error, or you wish to control these positions in the future, please contact <a href="mailto:gary.thomas@vatsim.net">gary.thomas@vatsim.net</a>.
 </p>
 @endsection
 

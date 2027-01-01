@@ -57,6 +57,10 @@ class Kernel extends ConsoleKernel
 
         //Daily Updates
         $schedule->job(new ProcessRosterInactivity())->dailyAt('23:55');
+
+        // Year end: a dry-run list for staff on 30 Dec, then the removals (recounted from the session logs) on 1 Jan
+        $schedule->command('roster:year-end --discord')->yearlyOn(12, 30, '08:00');
+        $schedule->command('roster:year-end --apply --discord')->yearlyOn(1, 1, '01:00');
         $schedule->job(new ProcessSessionReminders())->dailyAt('00:05');
         
         // Weekly Updates
