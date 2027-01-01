@@ -119,6 +119,26 @@ class DiscordClient
         return $response;
     }
 
+    /** An embed with a description, a list of name/value fields (up to 25) and a footer. */
+    public function sendMessageWithEmbedFields($channelId, $title, $description, array $fields, $footer = null)
+    {
+        $embed = [
+            'title' => $title,
+            'description' => $description,
+            'color' => hexdec('0080C9'),
+            'fields' => array_map(function ($f) {
+                return ['name' => $f['name'], 'value' => $f['value'], 'inline' => $f['inline'] ?? false];
+            }, array_slice($fields, 0, 25)),
+        ];
+        if ($footer) {
+            $embed['footer'] = ['text' => $footer];
+        }
+
+        return $this->client->post("channels/{$channelId}/messages", [
+            'json' => ['tts' => false, 'embeds' => [$embed], 'allowed_mentions' => ['parse' => []]],
+        ]);
+    }
+
     public function editMessageWithEmbed($channelId, $messageId, $title, $description)
     {
         $response = $this->client->patch("channels/{$channelId}/messages/{$messageId}", [
