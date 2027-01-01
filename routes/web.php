@@ -198,6 +198,15 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('me', [\App\Http\Controllers\Training\StudentPageController::class, 'show'])->name('training.me');
             Route::get('hub', [\App\Http\Controllers\Training\TrainingHubController::class, 'index'])->name('training.hub');
 
+            // Availability calendar: students add the times (Zulu) they can train, instructors pick a block up
+            Route::middleware('role:Student|Instructor|Senior Staff|Administrator')->prefix('availability-calendar')->group(function () {
+                Route::get('/', [\App\Http\Controllers\Training\AvailabilityCalendarController::class, 'index'])->name('training.availability-calendar');
+                Route::get('/events', [\App\Http\Controllers\Training\AvailabilityCalendarController::class, 'events'])->name('training.availability-calendar.events');
+                Route::post('/slots', [\App\Http\Controllers\Training\AvailabilityCalendarController::class, 'store'])->name('training.availability-calendar.store');
+                Route::post('/slots/{slot}/delete', [\App\Http\Controllers\Training\AvailabilityCalendarController::class, 'destroy'])->name('training.availability-calendar.delete');
+                Route::post('/slots/{slot}/pick', [\App\Http\Controllers\Training\AvailabilityCalendarController::class, 'pick'])->name('training.availability-calendar.pick');
+            });
+
             // Entrance exam
             Route::get('exam', [\App\Http\Controllers\Training\ExamController::class, 'show'])->name('training.exam.show');
             Route::post('exam/start', [\App\Http\Controllers\Training\ExamController::class, 'start'])->name('training.exam.start');

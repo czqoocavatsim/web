@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 /** Student side of the entrance exam. */
 class ExamController extends Controller
 {
-    private const SLUG = 'gander-oca-entrance-exam';
+    public const SLUG = 'gander-oca-entrance-exam';
 
     private function exam(): Exam
     {

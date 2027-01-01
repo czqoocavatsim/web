@@ -60,5 +60,7 @@ return [
         'instructors'   => env('DISCORD_INSTRUCTORS'),
         'applications'  => env('DISCORD_APPLICATIONS'),
         'training_forum' => env('DISCORD_TRAINING_FORUM'),
+        // Monday 00:00Z post of the week's student availability
+        'availability_channel' => env('DISCORD_AVAILABILITY_CHANNEL', '563515193989267516'),
     ],
 ];
