@@ -3,8 +3,19 @@
 @push('styles')
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.5/index.global.min.js'></script>
 <style>
-    #availability-calendar .fc-event { cursor: pointer; }
-    .zulu-banner { background: #eef3fb; border-left: 4px solid #2a5fb0; }
+    /* Colours are set for both the background and the text, so the page stays readable on a light or a dark theme. */
+    .zulu-banner { background: #eef3fb; color: #14233c; border-left: 4px solid #2a5fb0; }
+    .zulu-banner strong { color: #14233c; }
+    #availability-calendar { background: #fff; color: #212529; border-radius: .25rem; padding: .75rem;
+        --fc-page-bg-color: #fff; --fc-neutral-bg-color: #f1f3f5; --fc-border-color: #ced4da;
+        --fc-today-bg-color: #fff6cc; --fc-now-indicator-color: #d6336c; }
+    #availability-calendar .fc-toolbar-title { color: #212529; }
+    #availability-calendar .fc a,
+    #availability-calendar .fc-col-header-cell-cushion,
+    #availability-calendar .fc-timegrid-slot-label-cushion,
+    #availability-calendar .fc-timegrid-axis-cushion,
+    #availability-calendar .fc-daygrid-day-number { color: #212529; text-decoration: none; }
+    #availability-calendar .fc-event, #availability-calendar .fc-event a { cursor: pointer; color: #fff; }
 </style>
 @endpush
 
