@@ -8,6 +8,7 @@ use App\Jobs\ProcessSessionReminders;
 use App\Jobs\ProcessSoloCertExpiryWarnings;
 use App\Jobs\ProcessExternalControllers;
 use App\Jobs\DiscordTrainingWeeklyUpdates;
+use App\Jobs\PostWeeklyAvailability;
 use App\Jobs\ProcessMonthlyBreakdown;
 use App\Jobs\UpdateDiscordUserRoles;
 use App\Jobs\DiscordAccountCheck;
@@ -65,6 +66,8 @@ class Kernel extends ConsoleKernel
         
         // Weekly Updates
         $schedule->job((new DiscordTrainingWeeklyUpdates())->onQueue('long'))->weeklyOn(6, '00:05');
+        // Monday 00:00Z: the week's student availability, day by day, into the training Discord channel
+        $schedule->job((new PostWeeklyAvailability())->onQueue('long'))->weeklyOn(1, '00:00')->timezone('UTC');
         $schedule->job((new MassUserUpdates())->onQueue('long'))->weeklyOn(6, '13:10');
         $schedule->job((new ProcessAirlines())->onQueue('long'))->weeklyOn(2, '18:20');
         $schedule->job((new ProcessAirports())->onQueue('long'))->weeklyOn(2, '18:21');

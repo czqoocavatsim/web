@@ -17,6 +17,8 @@ use App\Models\Training\Instructing\Students\Student;
 use App\Notifications\Training\Instructing\RemovedAsStudent;
 use App\Models\Training\Instructing\Students\StudentStatusLabel;
 use App\Models\Training\Instructing\Links\StudentStatusLabelLink;
+use App\Models\Training\Instructing\Students\StudentAvailabilitySlot;
+use App\Services\AvailabilityQueue;
 use Carbon\Carbon;
 
 class DiscordTrainingWeeklyUpdates implements ShouldQueue
@@ -35,6 +37,30 @@ class DiscordTrainingWeeklyUpdates implements ShouldQueue
         return [300];
     }
     
+    /** Passed the exam (so the calendar is open to them) and nothing on the calendar that has not already finished. */
+    public function needsAvailabilityReminder(Student $student): bool
+    {
+        if (! app(AvailabilityQueue::class)->hasPassed($student->id)) {
+            return false;
+        }
+
+        return ! StudentAvailabilitySlot::where('student_id', $student->id)->where('ends_at', '>', Carbon::now('UTC'))->exists();
+    }
+
+    public function availabilityReminderText(): string
+    {
+        return 'You have not added any availability to the training calendar.
+
+Please add the times you can train, **in Zulu (UTC)**, here: '.route('training.availability-calendar').'
+
+Instructors book sessions from the times you add, so without them nobody can pick you up.
+
+**Warning: if you do not submit any availability within 3 calendar months, you may be removed from training.**
+
+Thank you!
+**Gander Oceanic Training Team**';
+    }
+
     public function handle()
     {
         
@@ -161,28 +187,13 @@ class DiscordTrainingWeeklyUpdates implements ShouldQueue
                             // Check Sessions Upcoming
                             $upcoming_sessions = TrainingSession::where('student_id', $cid)->whereBetween('scheduled_time', [Carbon::now(), Carbon::now()->addDays(7)])->first();
 
-                            // Availability Message in Training Thread
-                            if($upcoming_sessions == null && (Carbon::now()->weekOfYear % 2 === 0)){
-                                // There is no sessions within the next week
+                            // Availability reminder: checked and sent in the same run, once a week, and only to a student who
+                            // has passed the exam (so can add availability) and has no availability on the training calendar.
+                            if ($upcoming_sessions == null && $this->needsAvailabilityReminder($student)) {
                                 $avail_message++;
                                 $avail_maessage_names["names"][] = $thread['name'];
 
-                                // SendEmbed to ask student to send availability
-                                $discord->sendEmbedInTrainingThread($cid, "Please Provide Your Availability", 
-'We ask you to please provide your expected general availability over the next two weeks. Please use the below format.
-
-```# Availability:
-Monday: x-x
-Tuesday: x-x
-Wednesday: x-x
-Thursday: x-x
-Friday: x-x
-Saturday: x-x
-Sunday: x-x```
-
-**Note: *These times above are your estimated availability. An instructor will make contact with you to confirm a time if it works with their availability.
-
-Thank you!');
+                                $discord->sendEmbedInTrainingThread($cid, "Please Add Your Availability", $this->availabilityReminderText());
                             }
                         }
                     }
