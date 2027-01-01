@@ -62,6 +62,7 @@ class ProcessRosterInactivity implements ShouldQueue
         $third_notice = 0; //24DEC message
         $termination_notice = 0; //31DEC Message Sent Out
 
+        $q4_names = [];
         $first_names = [];
         $second_names = [];
         $third_names = [];
@@ -143,10 +144,10 @@ class ProcessRosterInactivity implements ShouldQueue
             }
 
             // 1OCT - Q4 Begins and Controller has not achieved 6hrs
-            if($roster->certification == "certified" && $roster->active && Carbon::now()->format('d/m') == "01/10" && $roster->currency < $hrsRequired ) {
+            if($roster->certification == "certified" && $roster->active && Carbon::now()->format('d/m') == "01/10" && $currency < $hrsRequired ) {
                 $active_status = 0;
 
-                $q4_names[] = $name ." (". $roster->currency ." hrs)";
+                $q4_names[] = $name ." (". round($currency, 2) ." hrs)";
 
                 $q4_notice++;
                 
@@ -154,8 +155,8 @@ class ProcessRosterInactivity implements ShouldQueue
             }
 
             // 1NOV - 2 Month Activity Check
-            if($roster->certification == "certified" && $roster->active && Carbon::now()->format('d/m') == "01/11" && $roster->currency < $hrsRequired) {
-                $first_names[] = $name ." (". $roster->currency ." hrs)";
+            if($roster->certification == "certified" && $roster->active && Carbon::now()->format('d/m') == "01/11" && $currency < $hrsRequired) {
+                $first_names[] = $name ." (". round($currency, 2) ." hrs)";
 
                 $first_notice++;
                 
@@ -163,10 +164,10 @@ class ProcessRosterInactivity implements ShouldQueue
             }
 
             // 1DEC - 1 Month till Removal
-            if($roster->certification == "certified" && Carbon::now()->format('d/m') == "01/12" && $roster->currency < $hrsRequired){
+            if($roster->certification == "certified" && Carbon::now()->format('d/m') == "01/12" && $currency < $hrsRequired){
                 $active_status = 0;
 
-                $second_names[] = $name ." (". $roster->currency ." hrs)";
+                $second_names[] = $name ." (". round($currency, 2) ." hrs)";
 
                 $second_notice++;
 
@@ -174,10 +175,10 @@ class ProcessRosterInactivity implements ShouldQueue
             }
 
             // 24DEC - 7 Days Till Removal
-            if($roster->certification == "certified" && Carbon::now()->format('d/m') == "24/12" && $roster->currency < $hrsRequired){
+            if($roster->certification == "certified" && Carbon::now()->format('d/m') == "24/12" && $currency < $hrsRequired){
                 $active_status = 0;
 
-                $third_names[] = $name ." (". $roster->currency ." hrs)";
+                $third_names[] = $name ." (". round($currency, 2) ." hrs)";
 
                 $third_notice++;
 
@@ -187,9 +188,10 @@ class ProcessRosterInactivity implements ShouldQueue
             // End Of Year - Reset Time & Get Users to Remove
             if($roster->certification == "certified" && Carbon::now()->format('d/m') == "31/12"){
 
-                // User to be terminated
-                if($roster->currency < $hrsRequired){
-                    $termination_names[] = $name ."(". $roster->currency ." hrs)";
+                // Below the requirement: reported here. They are removed after midnight by `roster:year-end`
+                // (which recounts the whole year from the session logs), not by this job.
+                if($currency < $hrsRequired){
+                    $termination_names[] = $name ."(". round($currency, 2) ." hrs)";
 
                     $termination_notice++;
                 }
@@ -197,7 +199,7 @@ class ProcessRosterInactivity implements ShouldQueue
                 // Set Total Currency back to Zero (New Year Begins)
                 $currency = 0;
                 $roster->certified_in_q3 = 0;
-                $roster->certtfied_in_q4 = 0;
+                $roster->certified_in_q4 = 0;
             }
 
             // Save Roster Information based of above if statements
@@ -243,7 +245,7 @@ class ProcessRosterInactivity implements ShouldQueue
     }
 
     if($termination_notice != 0){
-        $message_contents .= "\n\n**Removed from Roster**";
+        $message_contents .= "\n\n**Below the Requirement at Year End (Removal Follows After Midnight)**";
 
         foreach($termination_names as $n){
             $message_contents .= "\n- ".$n;
@@ -251,7 +253,7 @@ class ProcessRosterInactivity implements ShouldQueue
     }
 
     // Send Web Notification if any changes have been made
-    if($first_notice != 0 || $second_notice !== 0 || $third_notice !== 0 || $termination_notice !== 0){
+    if($q4_notice != 0 || $first_notice != 0 || $second_notice != 0 || $third_notice != 0 || $termination_notice != 0){
         $discord = new DiscordClient();
         $discord->sendMessageWithEmbed(env('DISCORD_SERVER_LOGS'), 'ROSTER: Currency Update', $message_contents);
     }

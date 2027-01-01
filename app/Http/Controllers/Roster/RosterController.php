@@ -168,34 +168,10 @@ class RosterController extends Controller
     {
         //Get roster member
         $rosterMember = RosterMember::where('cid', $cid)->firstOrFail();
-        $user = $rosterMember->user;
 
-        $rosterMember->delete();
-
-        //Roles
-        $user->removeRole('Certified Controller');
-        $user->assignRole('Guest');
-        $user->removeRole('Student');
-
-        //Give Discord role
-        if ($rosterMember->user->hasDiscord() && $rosterMember->user->member_of_czqo) {
-            //Get Discord client
-            $discord = new DiscordClient();
-
-            //Get role ID based off status
-            $roles = [
-                'certified' => 482819739996127259,
-                'student' => 482824058141016075,
-            ];
-
-            $discord->removeRole($rosterMember->user->discord_user_id, $roles['student']);
-            $discord->removeRole($rosterMember->user->discord_user_id, $roles['certified']);
-        } else {
+        if (!(new \App\Services\RosterRemovalService())->remove($rosterMember)) {
             Session::flash('info', 'Unable to add Discord permissions automatically.');
         }
-
-        //Notify user
-        Notification::send($user, new RemovedFromRoster($user));
 
         //Return view
         return redirect()->route('training.admin.roster')->with('info', 'Roster member removed');
