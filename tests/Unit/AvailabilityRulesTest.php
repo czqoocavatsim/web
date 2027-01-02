@@ -96,6 +96,22 @@ class AvailabilityRulesTest extends TestCase
         $this->assertFalse(AvailabilityRules::withinBlock($s->copy()->subMinute(), $s, $e));
     }
 
+    public function test_a_two_hour_session_has_to_finish_inside_the_block()
+    {
+        $s = Carbon::create(2027, 1, 2, 12, 0, 0, 'UTC');
+        $e = Carbon::create(2027, 1, 3, 0, 0, 0, 'UTC');
+        $this->assertSame('22:00', AvailabilityRules::latestStart($s, $e)->format('H:i'));
+        $this->assertTrue(AvailabilityRules::sessionFits($s->copy(), $s, $e));
+        $this->assertTrue(AvailabilityRules::sessionFits($e->copy()->subHours(2), $s, $e));
+        $this->assertFalse(AvailabilityRules::sessionFits($e->copy()->subHours(2)->addMinute(), $s, $e));
+        $this->assertFalse(AvailabilityRules::sessionFits($s->copy()->subMinute(), $s, $e));
+        // shorter than 2 hours: only the start works
+        $short = Carbon::create(2027, 1, 2, 19, 0, 0, 'UTC');
+        $shortEnd = $short->copy()->addMinutes(90);
+        $this->assertTrue(AvailabilityRules::sessionFits($short->copy(), $short, $shortEnd));
+        $this->assertFalse(AvailabilityRules::sessionFits($short->copy()->addMinute(), $short, $shortEnd));
+    }
+
     public function test_the_note_tells_students_their_place_is_not_a_promise()
     {
         $this->assertStringContainsString('time zone', AvailabilityRules::POSITION_NOTE);

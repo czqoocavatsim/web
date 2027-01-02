@@ -216,7 +216,18 @@
                     var inp = document.createElement('input'); inp.type = 'time'; inp.name = 'start_time'; inp.value = p.startTime; inp.required = true; inp.className = 'form-control mr-2'; f.appendChild(inp);
                     var b = el('button', 'Pick up this session', 'btn btn-primary mb-0'); b.type = 'submit'; f.appendChild(b);
                     row.appendChild(f); detail.appendChild(row);
-                    detail.appendChild(el('div', 'You become the instructor for the session and the student is told. The time must be inside the block.', 'small text-muted mt-2'));
+                    var hrs = (p.sessionMinutes || 120) / 60;
+                    var runs = el('div', '', 'fw-500 mt-2');
+                    var showRun = function () {
+                        var m = /^(\d\d):(\d\d)$/.exec(inp.value || '');
+                        if (!m) { runs.textContent = ''; return; }
+                        var t = (parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + (p.sessionMinutes || 120)) % 1440;
+                        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+                        runs.textContent = 'The session runs ' + hrs + ' hours: ' + inp.value + 'Z - ' + pad(Math.floor(t / 60)) + ':' + pad(t % 60) + 'Z';
+                    };
+                    inp.addEventListener('input', showRun); showRun();
+                    detail.appendChild(runs);
+                    detail.appendChild(el('div', 'Choose when the ' + hrs + ' hour session starts. It must start between ' + p.startTime + 'Z and ' + p.latestStartTime + 'Z so it finishes inside the student\'s block. You become the instructor and the student is told.', 'small text-muted mt-1'));
                 } else if (p.pickUrl) {
                     detail.appendChild(el('div', 'Only instructors can pick up a session.', 'text-muted'));
                 }
