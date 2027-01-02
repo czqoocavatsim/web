@@ -14,6 +14,8 @@ class AvailabilityRules
     public const MAX_MINUTES = 12 * 60;
     public const MAX_DAYS_AHEAD = 90;
     public const MAX_OPEN_SLOTS = 30;
+    /** A training session an instructor picks up inside a block runs this long. */
+    public const SESSION_MINUTES = 120;
 
     /**
      * Turn what a student typed (a date and two Zulu times) into a start and end, or explain what is wrong.
@@ -91,6 +93,23 @@ class AvailabilityRules
     public static function withinBlock(Carbon $chosen, Carbon $start, Carbon $end): bool
     {
         return $chosen->greaterThanOrEqualTo($start) && $chosen->lessThan($end);
+    }
+
+    /**
+     * The latest a 2 hour session can start inside a block so that it still ends by the end of the block.
+     * A block shorter than 2 hours can only be started at its start (the instructor knows the student said less).
+     */
+    public static function latestStart(Carbon $start, Carbon $end): Carbon
+    {
+        $latest = $end->copy()->subMinutes(self::SESSION_MINUTES);
+
+        return $latest->lessThan($start) ? $start->copy() : $latest;
+    }
+
+    /** May a session start at $chosen inside the block? It must start in the block and (for blocks of 2 hours or more) finish by its end. */
+    public static function sessionFits(Carbon $chosen, Carbon $start, Carbon $end): bool
+    {
+        return self::withinBlock($chosen, $start, $end) && $chosen->lessThanOrEqualTo(self::latestStart($start, $end));
     }
 
     /** Fixed wording shown to students next to their place in the list. */
