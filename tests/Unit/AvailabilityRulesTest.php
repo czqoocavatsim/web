@@ -96,20 +96,25 @@ class AvailabilityRulesTest extends TestCase
         $this->assertFalse(AvailabilityRules::withinBlock($s->copy()->subMinute(), $s, $e));
     }
 
-    public function test_a_two_hour_session_has_to_finish_inside_the_block()
+    public function test_a_session_range_has_to_sit_inside_the_block()
     {
-        $s = Carbon::create(2027, 1, 2, 12, 0, 0, 'UTC');
-        $e = Carbon::create(2027, 1, 3, 0, 0, 0, 'UTC');
-        $this->assertSame('22:00', AvailabilityRules::latestStart($s, $e)->format('H:i'));
-        $this->assertTrue(AvailabilityRules::sessionFits($s->copy(), $s, $e));
-        $this->assertTrue(AvailabilityRules::sessionFits($e->copy()->subHours(2), $s, $e));
-        $this->assertFalse(AvailabilityRules::sessionFits($e->copy()->subHours(2)->addMinute(), $s, $e));
-        $this->assertFalse(AvailabilityRules::sessionFits($s->copy()->subMinute(), $s, $e));
-        // shorter than 2 hours: only the start works
-        $short = Carbon::create(2027, 1, 2, 19, 0, 0, 'UTC');
-        $shortEnd = $short->copy()->addMinutes(90);
-        $this->assertTrue(AvailabilityRules::sessionFits($short->copy(), $short, $shortEnd));
-        $this->assertFalse(AvailabilityRules::sessionFits($short->copy()->addMinute(), $short, $shortEnd));
+        $s = Carbon::create(2027, 1, 2, 9, 0, 0, 'UTC');
+        $e = Carbon::create(2027, 1, 2, 14, 0, 0, 'UTC');
+        $at = fn ($h, $m = 0) => Carbon::create(2027, 1, 2, $h, $m, 0, 'UTC');
+
+        [$end, $err] = AvailabilityRules::sessionRange($at(10), $at(12), $s, $e);
+        $this->assertNull($err);
+        $this->assertSame('12:00', $end->format('H:i'));
+
+        [$end] = AvailabilityRules::sessionRange($at(10), null, $s, $e);          // no end: 2 hours
+        $this->assertSame('12:00', $end->format('H:i'));
+        [$end] = AvailabilityRules::sessionRange($at(13), null, $s, $e);          // capped at the block end
+        $this->assertSame('14:00', $end->format('H:i'));
+
+        $this->assertNotNull(AvailabilityRules::sessionRange($at(8, 59), $at(11), $s, $e)[1]);
+        $this->assertNotNull(AvailabilityRules::sessionRange($at(14), $at(15), $s, $e)[1]);
+        $this->assertNotNull(AvailabilityRules::sessionRange($at(12), $at(14, 1), $s, $e)[1]);
+        $this->assertNotNull(AvailabilityRules::sessionRange($at(10), $at(10, 20), $s, $e)[1]);
     }
 
     public function test_the_note_tells_students_their_place_is_not_a_promise()

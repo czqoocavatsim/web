@@ -96,20 +96,33 @@ class AvailabilityRules
     }
 
     /**
-     * The latest a 2 hour session can start inside a block so that it still ends by the end of the block.
-     * A block shorter than 2 hours can only be started at its start (the instructor knows the student said less).
+     * The session an instructor wants inside a student's block: it starts at $chosen and ends at $end (or, with no end, 2 hours later but never past the block).
+     * It has to start inside the block, finish by the block's end and last at least the shortest block a student can add.
+     * An end at or before the start means the next day, as for the student's own blocks.
+     *
+     * @return array{0: ?Carbon, 1: ?string} end, error
      */
-    public static function latestStart(Carbon $start, Carbon $end): Carbon
+    public static function sessionRange(Carbon $chosen, ?Carbon $end, Carbon $blockStart, Carbon $blockEnd): array
     {
-        $latest = $end->copy()->subMinutes(self::SESSION_MINUTES);
+        if (! self::withinBlock($chosen, $blockStart, $blockEnd)) {
+            return [null, 'Pick a start time inside the block ('.$blockStart->format('H:i').'Z - '.$blockEnd->format('H:i').'Z).'];
+        }
+        if ($end === null) {
+            $end = $chosen->copy()->addMinutes(self::SESSION_MINUTES);
+            if ($end->greaterThan($blockEnd)) {
+                $end = $blockEnd->copy();
+            }
+        } elseif ($end->lessThanOrEqualTo($chosen)) {
+            $end = $end->copy()->addDay();
+        }
+        if ($end->greaterThan($blockEnd)) {
+            return [null, 'The session has to finish inside the block, by '.$blockEnd->format('H:i').'Z.'];
+        }
+        if ($chosen->diffInMinutes($end) < self::MIN_MINUTES) {
+            return [null, 'A session must be at least '.self::MIN_MINUTES.' minutes long.'];
+        }
 
-        return $latest->lessThan($start) ? $start->copy() : $latest;
-    }
-
-    /** May a session start at $chosen inside the block? It must start in the block and (for blocks of 2 hours or more) finish by its end. */
-    public static function sessionFits(Carbon $chosen, Carbon $start, Carbon $end): bool
-    {
-        return self::withinBlock($chosen, $start, $end) && $chosen->lessThanOrEqualTo(self::latestStart($start, $end));
+        return [$end, null];
     }
 
     /** Fixed wording shown to students next to their place in the list. */

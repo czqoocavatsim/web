@@ -209,25 +209,35 @@
                 if (p.note) { detail.appendChild(el('div', 'Note: ' + p.note, 'mb-2')); }
                 if (p.picked) { detail.appendChild(el('div', 'An instructor has picked this block up.', 'text-success')); }
                 if (p.pickUrl && canPick) {
-                    var row = el('div', null, 'd-flex flex-wrap align-items-end');
-                    var f = document.createElement('form'); f.method = 'POST'; f.action = p.pickUrl; f.className = 'form-inline mb-0';
+                    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+                    var hhmm = function (ms) { var d = new Date(ms); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); };
+                    var STEP = 15 * 60000, MIN = 30 * 60000, DEF = (p.sessionMinutes || 120) * 60000;
+                    var f = document.createElement('form'); f.method = 'POST'; f.action = p.pickUrl; f.className = 'mb-0';
                     var t = document.createElement('input'); t.type = 'hidden'; t.name = '_token'; t.value = csrf; f.appendChild(t);
-                    var lab = el('label', 'Start the session at (Zulu) ', 'mr-2'); f.appendChild(lab);
-                    var inp = document.createElement('input'); inp.type = 'time'; inp.name = 'start_time'; inp.value = p.startTime; inp.required = true; inp.className = 'form-control mr-2'; f.appendChild(inp);
-                    var b = el('button', 'Pick up this session', 'btn btn-primary mb-0'); b.type = 'submit'; f.appendChild(b);
-                    row.appendChild(f); detail.appendChild(row);
-                    var hrs = (p.sessionMinutes || 120) / 60;
-                    var runs = el('div', '', 'fw-500 mt-2');
-                    var showRun = function () {
-                        var m = /^(\d\d):(\d\d)$/.exec(inp.value || '');
-                        if (!m) { runs.textContent = ''; return; }
-                        var t = (parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + (p.sessionMinutes || 120)) % 1440;
-                        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-                        runs.textContent = 'The session runs ' + hrs + ' hours: ' + inp.value + 'Z - ' + pad(Math.floor(t / 60)) + ':' + pad(t % 60) + 'Z';
+                    var mkSel = function (name) { var s = document.createElement('select'); s.name = name; s.className = 'form-control mr-2 mb-2'; s.style.display = 'inline-block'; s.style.width = 'auto'; s.style.minWidth = '6rem'; return s; };
+                    var startSel = mkSel('start_time'), endSel = mkSel('end_time');
+                    var fillStarts = function () {
+                        var list = [];
+                        for (var x = p.startMs; x <= p.endMs - MIN; x += STEP) { list.push(x); }
+                        startSel.innerHTML = '';
+                        list.forEach(function (x) { var o = document.createElement('option'); o.value = hhmm(x); o.textContent = hhmm(x) + 'Z'; o.dataset.ms = x; startSel.appendChild(o); });
                     };
-                    inp.addEventListener('input', showRun); showRun();
-                    detail.appendChild(runs);
-                    detail.appendChild(el('div', 'Choose when the ' + hrs + ' hour session starts. It must start between ' + p.startTime + 'Z and ' + p.latestStartTime + 'Z so it finishes inside the student\'s block. You become the instructor and the student is told.', 'small text-muted mt-1'));
+                    var fillEnds = function () {
+                        var s0 = parseInt(startSel.options[startSel.selectedIndex].dataset.ms, 10);
+                        var list = [];
+                        for (var x = s0 + MIN; x < p.endMs; x += STEP) { list.push(x); }
+                        list.push(p.endMs);
+                        endSel.innerHTML = '';
+                        var want = Math.min(s0 + DEF, p.endMs);
+                        list.forEach(function (x) { var o = document.createElement('option'); o.value = hhmm(x); o.textContent = hhmm(x) + 'Z'; o.dataset.ms = x; if (x === want) { o.selected = true; } endSel.appendChild(o); });
+                    };
+                    fillStarts(); fillEnds();
+                    startSel.addEventListener('change', fillEnds);
+                    var l1 = el('label', 'From (Zulu) ', 'mr-1'); var l2 = el('label', 'to ', 'mr-1');
+                    f.appendChild(l1); f.appendChild(startSel); f.appendChild(l2); f.appendChild(endSel);
+                    var b = el('button', 'Pick up this session', 'btn btn-primary mb-2'); b.type = 'submit'; f.appendChild(b);
+                    detail.appendChild(f);
+                    detail.appendChild(el('div', 'Choose the part of the student\'s block (' + p.startTime + 'Z - ' + p.endTime + 'Z) that you will train in. It is set to ' + ((p.sessionMinutes || 120) / 60) + ' hours from the start you choose; change the end if you need a different length. You become the instructor and the student is told.', 'small text-muted mt-1'));
                 } else if (p.pickUrl) {
                     detail.appendChild(el('div', 'Only instructors can pick up a session.', 'text-muted'));
                 }

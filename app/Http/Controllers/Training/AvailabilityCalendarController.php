@@ -146,7 +146,9 @@ class AvailabilityCalendarController extends Controller
                     'startsZ' => $slot->starts_at->copy()->setTimezone('UTC')->format('D j M H:i').'Z',
                     'endsZ' => $slot->ends_at->copy()->setTimezone('UTC')->format('D j M H:i').'Z',
                     'startTime' => $slot->starts_at->copy()->setTimezone('UTC')->format('H:i'),
-                    'latestStartTime' => AvailabilityRules::latestStart($slot->starts_at->copy()->setTimezone('UTC'), $slot->ends_at->copy()->setTimezone('UTC'))->format('H:i'),
+                    'endTime' => $slot->ends_at->copy()->setTimezone('UTC')->format('H:i'),
+                    'startMs' => $slot->starts_at->getTimestamp() * 1000,
+                    'endMs' => $slot->ends_at->getTimestamp() * 1000,
                     'sessionMinutes' => AvailabilityRules::SESSION_MINUTES,
                     'pickUrl' => $staff && ! $picked ? route('training.availability-calendar.pick', $slot->id) : null,
                     'deleteUrl' => $mineSlot && ! $picked ? route('training.availability-calendar.delete', $slot->id) : null,
@@ -211,10 +213,15 @@ class AvailabilityCalendarController extends Controller
         if ($time !== '' && ! preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $time)) {
             return back()->with('error', 'Enter the start time in Zulu, like 19:30.');
         }
+        $endTime = trim((string) $request->get('end_time', ''));
+        if ($endTime !== '' && ! preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $endTime)) {
+            return back()->with('error', 'Enter the end time in Zulu, like 21:30.');
+        }
 
         $session = null;
         $error = null;
-        DB::transaction(function () use ($slotId, $time, $queue, $instructor, &$session, &$error) {
+        $sessionEndText = '';
+        DB::transaction(function () use ($slotId, $time, $endTime, $queue, $instructor, &$session, &$error, &$sessionEndText) {
             $slot = StudentAvailabilitySlot::with('trainingSession')->lockForUpdate()->find($slotId);
             if (! $slot || $slot->isPickedUp()) {
                 $error = 'Someone has just picked that block up (or the student removed it).';
@@ -234,9 +241,14 @@ class AvailabilityCalendarController extends Controller
                     $chosen->addDay();
                 }
             }
-            if (! AvailabilityRules::sessionFits($chosen, $start, $slot->ends_at)) {
-                $latest = AvailabilityRules::latestStart($start, $slot->ends_at->copy()->setTimezone('UTC'));
-                $error = 'A session runs '.(AvailabilityRules::SESSION_MINUTES / 60).' hours. Pick a start time between '.$start->format('H:i').'Z and '.$latest->format('H:i').'Z so it finishes inside the block (which ends '.$slot->ends_at->copy()->setTimezone('UTC')->format('H:i').'Z).';
+            $blockEnd = $slot->ends_at->copy()->setTimezone('UTC');
+            $wantedEnd = null;
+            if ($endTime !== '') {
+                $wantedEnd = Carbon::createFromFormat('Y-m-d H:i', $chosen->format('Y-m-d').' '.$endTime, 'UTC');
+            }
+            [$sessionEnd, $rangeError] = AvailabilityRules::sessionRange($chosen, $wantedEnd, $start, $blockEnd);
+            if ($rangeError) {
+                $error = $rangeError;
 
                 return;
             }
@@ -245,6 +257,7 @@ class AvailabilityCalendarController extends Controller
 
                 return;
             }
+            $sessionEndText = $sessionEnd->format('H:i');
             $session = TrainingSession::create([
                 'student_id' => $slot->student_id,
                 'instructor_id' => $instructor->id,
@@ -261,7 +274,7 @@ class AvailabilityCalendarController extends Controller
 
         $this->notify($session);
 
-        return redirect()->route('training.admin.instructing.training-sessions.view', $session->id)->with('success', 'You picked up the session (it runs '.(AvailabilityRules::SESSION_MINUTES / 60).' hours from '.$session->scheduled_time->format('H:i').'Z). The student has been told.');
+        return redirect()->route('training.admin.instructing.training-sessions.view', $session->id)->with('success', 'You picked up the session ('.$session->scheduled_time->format('H:i').'Z - '.$sessionEndText.'Z). The student has been told.');
     }
 
     /** Same messages as booking a session by hand; a Discord problem never undoes the booking. */
