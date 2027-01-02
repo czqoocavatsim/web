@@ -221,7 +221,7 @@ class AvailabilityCalendarHttpTest extends TestCase
         $slot = $this->slot($s, '2027-01-02 19:00:00', '2027-01-02 23:00:00');
 
         $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '23:00'])->assertSessionHas('error');
-        $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '21:30'])->assertSessionHas('error');
+        $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '22:45'])->assertSessionHas('error');
         $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '18:59'])->assertSessionHas('error');
         $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => 'soon'])->assertSessionHas('error');
         $this->assertSame(0, TrainingSession::count());
@@ -231,30 +231,34 @@ class AvailabilityCalendarHttpTest extends TestCase
         $this->assertSame(1, TrainingSession::count());
     }
 
-    public function test_a_two_hour_session_must_finish_inside_the_block_but_can_start_anywhere_it_fits()
+    public function test_an_instructor_picks_a_start_and_end_inside_the_block()
     {
         [$inst] = $this->instructorUser(900, 'Ivy');
         [, $s] = $this->studentUser(101, 'Alice', '2026-12-01 10:00:00');
-        $slot = $this->slot($s, '2027-01-02 12:00:00', '2027-01-02 23:00:00');
+        $slot = $this->slot($s, '2027-01-02 09:00:00', '2027-01-02 14:00:00');
 
-        // the block is shown to instructors with the latest start (21:00 = 2 hours before the end)
         $json = $this->actingAs($inst)->getJson(route('training.availability-calendar.events', self::RANGE))->json();
-        $this->assertSame('21:00', $json[0]['extendedProps']['latestStartTime']);
+        $this->assertSame('14:00', $json[0]['extendedProps']['endTime']);
         $this->assertSame(120, $json[0]['extendedProps']['sessionMinutes']);
 
-        $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '21:01'])->assertSessionHas('error');
+        $pick = fn ($data) => $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), $data);
+        $pick(['start_time' => '10:00', 'end_time' => '15:00'])->assertSessionHas('error');   // ends after the block
+        $pick(['start_time' => '08:00', 'end_time' => '10:00'])->assertSessionHas('error');   // starts before it
+        $pick(['start_time' => '10:00', 'end_time' => '10:15'])->assertSessionHas('error');   // too short
         $this->assertSame(0, TrainingSession::count());
-        $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '21:00'])->assertSessionHasNoErrors();
-        $this->assertSame('2027-01-02 21:00:00', TrainingSession::first()->scheduled_time->format('Y-m-d H:i:s'));
+
+        $pick(['start_time' => '10:00', 'end_time' => '12:00'])->assertSessionHasNoErrors();
+        $this->assertSame('2027-01-02 10:00:00', TrainingSession::first()->scheduled_time->format('Y-m-d H:i:s'));
+        $this->assertTrue($slot->fresh()->isPickedUp());
     }
 
-    public function test_a_block_shorter_than_two_hours_can_only_be_started_at_its_start()
+    public function test_with_no_end_given_the_session_is_two_hours_but_never_past_the_block()
     {
         [$inst] = $this->instructorUser(900, 'Ivy');
         [, $s] = $this->studentUser(101, 'Alice', '2026-12-01 10:00:00');
         $slot = $this->slot($s, '2027-01-02 19:00:00', '2027-01-02 20:30:00');
 
-        $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '19:30'])->assertSessionHas('error');
+        $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '20:15'])->assertSessionHas('error');   // 15 minutes left is too short
         $this->actingAs($inst)->post(route('training.availability-calendar.pick', $slot->id), ['start_time' => '19:00'])->assertSessionHasNoErrors();
         $this->assertSame(1, TrainingSession::count());
     }
